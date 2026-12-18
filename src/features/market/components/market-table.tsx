@@ -51,13 +51,25 @@ type SortableColumnConfig = {
 };
 
 const SORTABLE_COLUMNS: readonly SortableColumnConfig[] = [
-  { key: MARKET_SORT_KEY.PRICE, label: "현재가" },
-  { key: MARKET_SORT_KEY.CHANGE_RATE, label: "등락률" },
-  { key: MARKET_SORT_KEY.KIMCHI_PREMIUM, label: "김프" },
+  {
+    key: MARKET_SORT_KEY.PRICE,
+    label: "현재가",
+    className: "w-[136px] md:w-[19%]",
+  },
+  {
+    key: MARKET_SORT_KEY.CHANGE_RATE,
+    label: "등락률",
+    className: "w-[96px] md:w-[14%]",
+  },
+  {
+    key: MARKET_SORT_KEY.KIMCHI_PREMIUM,
+    label: "김프",
+    className: "w-[88px] md:w-[13%]",
+  },
   {
     key: MARKET_SORT_KEY.TURNOVER,
     label: "거래대금",
-    className: "hidden md:table-cell",
+    className: "hidden md:table-cell md:w-[16%]",
   },
 ] as const;
 
@@ -101,12 +113,12 @@ function MarketTableSkeletonRows() {
       {Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => (
         <tr
           key={index}
-          className="h-[48px] border-b border-terminal-border-subtle last:border-b-0"
+          className="h-[52px] border-b border-terminal-border-subtle last:border-b-0"
         >
-          <td className="w-10 px-2.5 py-2 text-center align-middle">
+          <td className="px-2.5 py-2 text-center align-middle">
             <Skeleton className="mx-auto h-4 w-4 rounded" />
           </td>
-          <td className="min-w-[160px] px-3 py-2 align-middle">
+          <td className="px-3 py-2 align-middle">
             <div className="space-y-1.5">
               <Skeleton className="h-3.5 w-28" />
               <Skeleton className="h-3 w-16" />
@@ -282,7 +294,7 @@ export function MarketTable({
       aria-labelledby={`market-tab-${activeTab}`}
     >
       <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+        <table className="w-full min-w-[540px] table-fixed border-collapse text-left">
           <thead className="border-b border-terminal-border bg-terminal-surface/75 text-[11px] font-medium tracking-tight text-terminal-secondary">
             <tr>
               <th scope="col" className="w-10 px-2.5 py-2.5 text-center">
@@ -292,7 +304,7 @@ export function MarketTable({
                   className="mx-auto h-3.5 w-3.5 text-terminal-secondary"
                 />
               </th>
-              <th scope="col" className="min-w-[160px] px-3 py-2.5">
+              <th scope="col" className="w-auto px-3 py-2.5">
                 종목명
               </th>
               {SORTABLE_COLUMNS.map((column) => {
@@ -306,7 +318,10 @@ export function MarketTable({
                       sortKey,
                       sortDirection,
                     )}
-                    className={cn("px-3 py-2.5 text-right", column.className)}
+                    className={cn(
+                      "px-3 py-2.5 text-right whitespace-nowrap",
+                      column.className,
+                    )}
                   >
                     <button
                       type="button"

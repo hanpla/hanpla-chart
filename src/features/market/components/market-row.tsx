@@ -99,8 +99,8 @@ function MarketRowInner({ symbol }: MarketRowProps) {
     usdKrwRate > 0;
 
   return (
-    <tr className="group h-[48px] border-b border-terminal-border-subtle transition-colors duration-150 last:border-b-0 hover:bg-terminal-elevated/55">
-      <td className="w-10 px-2.5 py-2 text-center align-middle">
+    <tr className="group h-[52px] border-b border-terminal-border-subtle transition-colors duration-150 last:border-b-0 hover:bg-terminal-elevated/55">
+      <td className="px-2.5 py-2 text-center align-middle">
         <button
           type="button"
           onClick={handleToggleWatchlist}
@@ -124,22 +124,25 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         </button>
       </td>
 
-      <td className="min-w-[160px] px-3 py-2 align-middle">
+      <td className="px-3 py-2 align-middle">
         <Link
           href={`/asset/${quote.symbol}`}
-          className="flex flex-col gap-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70"
+          className="flex min-w-0 flex-col gap-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70"
         >
           <span className="truncate text-[13px] font-medium tracking-[-0.01em] text-terminal-primary transition-colors group-hover:text-white">
             {quote.name}
           </span>
-          <div className="flex items-center gap-1.5 font-mono text-[11px] text-terminal-secondary">
-            <span>{quote.code}</span>
-            <span aria-hidden="true" className="text-terminal-border">
+          <div className="flex min-w-0 items-center gap-1.5 overflow-hidden font-mono text-[11px] whitespace-nowrap text-terminal-secondary">
+            <span className="truncate">{quote.code}</span>
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-terminal-border"
+            >
               ·
             </span>
             <span
               className={cn(
-                "text-[10px] tracking-wider",
+                "shrink-0 text-[10px] tracking-wider",
                 quote.assetClass === ASSET_CLASS.CRYPTO
                   ? "text-accent/90"
                   : "text-terminal-secondary",
@@ -147,12 +150,15 @@ function MarketRowInner({ symbol }: MarketRowProps) {
             >
               {ASSET_CLASS_LABEL[quote.assetClass]}
             </span>
-            <span aria-hidden="true" className="text-terminal-border">
+            <span
+              aria-hidden="true"
+              className="shrink-0 text-terminal-border"
+            >
               ·
             </span>
             <span
               className={cn(
-                "text-[10px]",
+                "shrink-0 text-[10px]",
                 quote.marketSession === MARKET_SESSION.PRE ||
                   quote.marketSession === MARKET_SESSION.POST
                   ? "text-accent"
@@ -167,22 +173,22 @@ function MarketRowInner({ symbol }: MarketRowProps) {
 
       <td
         className={cn(
-          "px-3 py-2 text-right align-middle transition-colors duration-300",
+          "px-3 py-2 text-right align-middle whitespace-nowrap transition-colors duration-300",
           flashDirection === "up" && "bg-up-subtle",
           flashDirection === "down" && "bg-down-subtle",
         )}
       >
-        <div className="font-mono text-[13px] font-semibold tracking-tight text-terminal-primary tabular-nums">
+        <div className="font-mono text-[13px] leading-snug font-semibold tracking-tight text-terminal-primary tabular-nums">
           {formatPrice(quote.price, quote.currency, quote.assetClass)}
         </div>
         {shouldShowKrwSubtext && usdKrwRate !== null ? (
-          <div className="font-mono text-[10px] text-terminal-secondary tabular-nums">
+          <div className="font-mono text-[10px] leading-tight text-terminal-secondary tabular-nums">
             {formatKrwEquivalent(quote.price, usdKrwRate)}
           </div>
         ) : null}
       </td>
 
-      <td className="px-3 py-2 text-right align-middle">
+      <td className="px-3 py-2 text-right align-middle whitespace-nowrap">
         <span
           className={cn(
             "inline-flex items-center justify-end gap-1 font-mono text-[13px] font-medium tabular-nums",
@@ -202,11 +208,11 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         </span>
       </td>
 
-      <td className="px-3 py-2 text-right align-middle">
+      <td className="px-3 py-2 text-right align-middle whitespace-nowrap">
         <KimchiPremiumCell quote={quote} usdKrwRate={usdKrwRate} />
       </td>
 
-      <td className="hidden px-3 py-2 text-right align-middle md:table-cell">
+      <td className="hidden px-3 py-2 text-right align-middle whitespace-nowrap md:table-cell">
         <span className="font-mono text-xs text-terminal-secondary tabular-nums">
           {formatTurnover(quote.turnover, quote.currency)}
         </span>

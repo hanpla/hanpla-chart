@@ -62,6 +62,10 @@ html[data-color-scheme="global"] {
 }
 
 @layer base {
+  html {
+    scrollbar-gutter: stable;
+  }
+
   html,
   body {
     background-color: var(--terminal-bg);
