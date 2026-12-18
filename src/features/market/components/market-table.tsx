@@ -83,15 +83,15 @@ function SortIndicatorIcon({
     return (
       <ArrowUpDown
         aria-hidden="true"
-        className="h-3 w-3 text-terminal-secondary/70"
+        className="h-3 w-3 text-terminal-secondary/60"
       />
     );
   }
 
   return direction === SORT_DIRECTION.ASC ? (
-    <ArrowUp aria-hidden="true" className="h-3 w-3 text-terminal-primary" />
+    <ArrowUp aria-hidden="true" className="h-3 w-3 text-accent" />
   ) : (
-    <ArrowDown aria-hidden="true" className="h-3 w-3 text-terminal-primary" />
+    <ArrowDown aria-hidden="true" className="h-3 w-3 text-accent" />
   );
 }
 
@@ -101,7 +101,7 @@ function MarketTableSkeletonRows() {
       {Array.from({ length: SKELETON_ROW_COUNT }, (_, index) => (
         <tr
           key={index}
-          className="h-[52px] border-b border-terminal-border/70 last:border-b-0"
+          className="h-[48px] border-b border-terminal-border-subtle last:border-b-0"
         >
           <td className="w-10 px-2.5 py-2 text-center align-middle">
             <Skeleton className="mx-auto h-4 w-4 rounded" />
@@ -162,6 +162,7 @@ export function MarketTable({
         aria-labelledby={`market-tab-${activeTab}`}
       >
         <EmptyState
+          className="rounded-none border-0 bg-transparent"
           icon={<AlertCircle className="h-5 w-5" />}
           title="시세 데이터를 불러오지 못했습니다"
           description="일시적인 네트워크 또는 외부 시세 API 응답 지연이 발생했습니다. 잠시 후 다시 시도해 주세요."
@@ -184,6 +185,7 @@ export function MarketTable({
           aria-labelledby={`market-tab-${activeTab}`}
         >
           <EmptyState
+            className="rounded-none border-0 bg-transparent"
             icon={<SearchX className="h-5 w-5" />}
             title={`"${searchQuery.trim()}" 검색 결과가 없습니다`}
             description="종목명, 영문명 또는 티커 심볼(예: BTC, NVDA, 005930)을 다시 확인해 보세요."
@@ -210,7 +212,8 @@ export function MarketTable({
           aria-labelledby={`market-tab-${activeTab}`}
         >
           <EmptyState
-            icon={<Star className="h-5 w-5 text-amber-400" />}
+            className="rounded-none border-0 bg-transparent"
+            icon={<Star className="h-5 w-5 text-accent" />}
             title="아직 등록된 관심종목이 없습니다"
             description="자주 모니터링하는 코인이나 주식을 관심종목에 추가해 한눈에 추적해 보세요."
             action={
@@ -223,7 +226,7 @@ export function MarketTable({
                       variant="outline"
                       size="sm"
                       onClick={() => handleQuickAddSingle(item.symbol)}
-                      className="h-8 gap-1.5 border-terminal-border bg-terminal-elevated/60"
+                      className="h-8 gap-1.5 rounded border-terminal-border bg-terminal-surface hover:bg-terminal-elevated"
                     >
                       <Plus className="h-3 w-3" aria-hidden="true" />
                       <span className="font-medium text-terminal-primary">
@@ -258,6 +261,7 @@ export function MarketTable({
         aria-labelledby={`market-tab-${activeTab}`}
       >
         <EmptyState
+          className="rounded-none border-0 bg-transparent"
           icon={<AlertCircle className="h-5 w-5" />}
           title="표시할 종목이 없습니다"
           description="현재 선택한 필터 조건에 해당하는 시세 데이터가 없습니다."
@@ -276,11 +280,10 @@ export function MarketTable({
       id={panelId}
       role="tabpanel"
       aria-labelledby={`market-tab-${activeTab}`}
-      className="overflow-hidden rounded-lg border border-terminal-border bg-terminal-panel"
     >
       <div className="overflow-x-auto">
         <table className="w-full border-collapse text-left">
-          <thead className="border-b border-terminal-border bg-[#0E1217] text-[11px] font-medium text-terminal-secondary">
+          <thead className="border-b border-terminal-border bg-terminal-surface/75 text-[11px] font-medium tracking-tight text-terminal-secondary">
             <tr>
               <th scope="col" className="w-10 px-2.5 py-2.5 text-center">
                 <span className="sr-only">관심종목</span>
@@ -309,7 +312,7 @@ export function MarketTable({
                       type="button"
                       onClick={() => onSortToggle(column.key)}
                       className={cn(
-                        "inline-flex cursor-pointer items-center justify-end gap-1 rounded px-1 py-0.5 transition-colors hover:text-terminal-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
+                        "inline-flex cursor-pointer items-center justify-end gap-1 rounded px-1 py-0.5 transition-colors duration-150 hover:text-terminal-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70",
                         isActive && "font-semibold text-terminal-primary",
                       )}
                     >

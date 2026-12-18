@@ -4,7 +4,6 @@ import { Star } from "lucide-react";
 import Link from "next/link";
 import { memo, useEffect, useRef, useState } from "react";
 
-import { Badge } from "@/components/ui/badge";
 import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
 import { ASSET_CLASS, CURRENCY, MARKET_SESSION } from "@/lib/market/schema";
 import {
@@ -100,7 +99,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
     usdKrwRate > 0;
 
   return (
-    <tr className="group h-[52px] border-b border-terminal-border/70 transition-colors last:border-b-0 hover:bg-terminal-elevated/50">
+    <tr className="group h-[48px] border-b border-terminal-border-subtle transition-colors duration-150 last:border-b-0 hover:bg-terminal-elevated/55">
       <td className="w-10 px-2.5 py-2 text-center align-middle">
         <button
           type="button"
@@ -111,15 +110,15 @@ function MarketRowInner({ symbol }: MarketRowProps) {
               ? `${quote.name} 관심종목 해제`
               : `${quote.name} 관심종목 추가`
           }
-          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded transition-colors hover:bg-terminal-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60"
+          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded transition-colors duration-150 hover:bg-terminal-elevated focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70"
         >
           <Star
             aria-hidden="true"
             className={cn(
-              "h-4 w-4 transition-colors",
+              "h-4 w-4 transition-colors duration-150",
               isWatchlisted
-                ? "fill-amber-400 text-amber-400"
-                : "text-terminal-secondary group-hover:text-terminal-primary",
+                ? "fill-accent text-accent"
+                : "text-terminal-muted group-hover:text-terminal-secondary",
             )}
           />
         </button>
@@ -128,31 +127,36 @@ function MarketRowInner({ symbol }: MarketRowProps) {
       <td className="min-w-[160px] px-3 py-2 align-middle">
         <Link
           href={`/asset/${quote.symbol}`}
-          className="flex flex-col gap-0.5 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60"
+          className="flex flex-col gap-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70"
         >
-          <div className="flex items-center gap-1.5">
-            <span className="truncate text-[13px] font-medium text-terminal-primary group-hover:underline">
-              {quote.name}
+          <span className="truncate text-[13px] font-medium tracking-[-0.01em] text-terminal-primary transition-colors group-hover:text-white">
+            {quote.name}
+          </span>
+          <div className="flex items-center gap-1.5 font-mono text-[11px] text-terminal-secondary">
+            <span>{quote.code}</span>
+            <span aria-hidden="true" className="text-terminal-border">
+              ·
             </span>
-            <Badge
-              variant="default"
-              className="shrink-0 px-1 py-0.5 text-[10px]"
-            >
-              {ASSET_CLASS_LABEL[quote.assetClass]}
-            </Badge>
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-terminal-secondary">
-            <span className="font-mono">{quote.code}</span>
             <span
               className={cn(
-                "rounded px-1 py-px text-[10px] leading-none",
-                quote.marketSession === MARKET_SESSION.OPEN ||
-                  quote.marketSession === MARKET_SESSION.ALWAYS
-                  ? "bg-terminal-elevated text-terminal-secondary"
-                  : quote.marketSession === MARKET_SESSION.PRE ||
-                      quote.marketSession === MARKET_SESSION.POST
-                    ? "bg-amber-500/15 text-amber-300"
-                    : "bg-terminal-panel text-terminal-secondary",
+                "text-[10px] tracking-wider",
+                quote.assetClass === ASSET_CLASS.CRYPTO
+                  ? "text-accent/90"
+                  : "text-terminal-secondary",
+              )}
+            >
+              {ASSET_CLASS_LABEL[quote.assetClass]}
+            </span>
+            <span aria-hidden="true" className="text-terminal-border">
+              ·
+            </span>
+            <span
+              className={cn(
+                "text-[10px]",
+                quote.marketSession === MARKET_SESSION.PRE ||
+                  quote.marketSession === MARKET_SESSION.POST
+                  ? "text-accent"
+                  : "text-terminal-secondary",
               )}
             >
               {MARKET_SESSION_LABEL[quote.marketSession]}
@@ -168,11 +172,11 @@ function MarketRowInner({ symbol }: MarketRowProps) {
           flashDirection === "down" && "bg-down-subtle",
         )}
       >
-        <div className="text-[13px] font-semibold text-terminal-primary tabular-nums">
+        <div className="font-mono text-[13px] font-semibold tracking-tight text-terminal-primary tabular-nums">
           {formatPrice(quote.price, quote.currency, quote.assetClass)}
         </div>
         {shouldShowKrwSubtext && usdKrwRate !== null ? (
-          <div className="text-[11px] text-terminal-secondary tabular-nums">
+          <div className="font-mono text-[10px] text-terminal-secondary tabular-nums">
             {formatKrwEquivalent(quote.price, usdKrwRate)}
           </div>
         ) : null}
@@ -181,7 +185,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
       <td className="px-3 py-2 text-right align-middle">
         <span
           className={cn(
-            "inline-flex items-center justify-end gap-1 text-[13px] font-medium tabular-nums",
+            "inline-flex items-center justify-end gap-1 font-mono text-[13px] font-medium tabular-nums",
             isPositive
               ? "text-up"
               : isNegative
@@ -190,7 +194,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
           )}
         >
           {isPositive || isNegative ? (
-            <span aria-hidden="true" className="text-[9px]">
+            <span aria-hidden="true" className="text-[8px]">
               {isPositive ? "▲" : "▼"}
             </span>
           ) : null}
@@ -203,7 +207,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
       </td>
 
       <td className="hidden px-3 py-2 text-right align-middle md:table-cell">
-        <span className="text-xs text-terminal-secondary tabular-nums">
+        <span className="font-mono text-xs text-terminal-secondary tabular-nums">
           {formatTurnover(quote.turnover, quote.currency)}
         </span>
       </td>

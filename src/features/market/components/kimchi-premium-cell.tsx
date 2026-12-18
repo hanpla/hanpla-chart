@@ -61,13 +61,17 @@ export function KimchiPremiumCell({
 
   if (!details.isCrypto) {
     return (
-      <span className="text-xs text-terminal-secondary tabular-nums">-</span>
+      <span className="font-mono text-xs text-terminal-secondary tabular-nums">
+        -
+      </span>
     );
   }
 
   if (!details.isAvailable || details.premiumPercent === null) {
     return (
-      <span className="text-xs text-terminal-secondary tabular-nums">N/A</span>
+      <span className="font-mono text-xs text-terminal-secondary tabular-nums">
+        N/A
+      </span>
     );
   }
 
@@ -82,9 +86,9 @@ export function KimchiPremiumCell({
           type="button"
           aria-label={`${quote.name} 김치 프리미엄 ${formattedRate} 상세 보기`}
           className={cn(
-            "inline-flex cursor-help items-center justify-end rounded px-1.5 py-0.5 text-xs font-medium tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
+            "inline-flex cursor-help items-center justify-end rounded-[3px] px-1.5 py-0.5 font-mono text-xs font-medium tabular-nums transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70",
             details.isHighPremium
-              ? "border border-amber-500/40 bg-amber-500/15 text-amber-300"
+              ? "border border-accent-border bg-accent-subtle text-accent"
               : isPositive
                 ? "text-up hover:bg-terminal-elevated"
                 : isNegative
@@ -95,7 +99,7 @@ export function KimchiPremiumCell({
           {formattedRate}
         </button>
       </TooltipTrigger>
-      <TooltipContent side="left" className="w-60 p-3">
+      <TooltipContent side="left" className="w-64 p-3">
         <div className="space-y-1.5">
           <div className="flex items-center justify-between border-b border-terminal-border pb-1.5">
             <span className="text-[11px] font-semibold text-terminal-primary">
@@ -103,7 +107,7 @@ export function KimchiPremiumCell({
             </span>
             <span
               className={cn(
-                "text-[11px] font-semibold tabular-nums",
+                "font-mono text-[11px] font-semibold tabular-nums",
                 isPositive
                   ? "text-up"
                   : isNegative
@@ -118,7 +122,7 @@ export function KimchiPremiumCell({
           <dl className="space-y-1 text-[11px]">
             <div className="flex items-center justify-between gap-3">
               <dt className="text-terminal-secondary">업비트 원화가</dt>
-              <dd className="font-medium text-terminal-primary tabular-nums">
+              <dd className="font-mono font-medium text-terminal-primary tabular-nums">
                 {formatPrice(quote.price, CURRENCY.KRW, ASSET_CLASS.CRYPTO, {
                   shouldShowSymbol: true,
                 })}
@@ -126,7 +130,7 @@ export function KimchiPremiumCell({
             </div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-terminal-secondary">바이낸스 USDT가</dt>
-              <dd className="font-medium text-terminal-primary tabular-nums">
+              <dd className="font-mono font-medium text-terminal-primary tabular-nums">
                 {quote.binanceUsdtPrice !== undefined
                   ? formatPrice(
                       quote.binanceUsdtPrice,
@@ -139,13 +143,13 @@ export function KimchiPremiumCell({
             </div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-terminal-secondary">적용 환율 (USD/KRW)</dt>
-              <dd className="font-medium text-terminal-primary tabular-nums">
+              <dd className="font-mono font-medium text-terminal-primary tabular-nums">
                 {formatFxRate(usdKrwRate)}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3">
               <dt className="text-terminal-secondary">원화 환산가</dt>
-              <dd className="font-medium text-terminal-primary tabular-nums">
+              <dd className="font-mono font-medium text-terminal-primary tabular-nums">
                 {details.globalKrwPrice !== null
                   ? formatPrice(
                       details.globalKrwPrice,
@@ -160,7 +164,7 @@ export function KimchiPremiumCell({
               <dt className="text-terminal-secondary">원화 차액</dt>
               <dd
                 className={cn(
-                  "font-semibold tabular-nums",
+                  "font-mono font-semibold tabular-nums",
                   (details.diffKrw ?? 0) > 0
                     ? "text-up"
                     : (details.diffKrw ?? 0) < 0

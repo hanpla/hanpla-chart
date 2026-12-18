@@ -43,17 +43,7 @@ export function MarketDashboard() {
 
   return (
     <section aria-label="통합 실시간 마켓 대시보드" className="space-y-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <h1 className="text-base font-semibold tracking-tight text-terminal-primary">
-            실시간 통합 시세
-          </h1>
-          <p className="mt-0.5 text-xs text-terminal-secondary">
-            국내·미국 주식 및 암호화폐 실시간 시세와 김치 프리미엄을 한눈에
-            모니터링합니다.
-          </p>
-        </div>
-      </div>
+      <h1 className="sr-only">실시간 통합 시세</h1>
 
       {shouldShowStaleBanner ? (
         <StaleBanner
@@ -68,31 +58,33 @@ export function MarketDashboard() {
         />
       ) : null}
 
-      <MarketToolbar
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        tabCounts={tabCounts}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-        onRefresh={handleRefresh}
-        isRefreshing={isFetching}
-        panelId={panelId}
-      />
+      <div className="overflow-hidden rounded-sm border border-terminal-border bg-terminal-panel">
+        <MarketToolbar
+          activeTab={activeTab}
+          onTabChange={setActiveTab}
+          tabCounts={tabCounts}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
+          onRefresh={handleRefresh}
+          isRefreshing={isFetching}
+          panelId={panelId}
+        />
 
-      <MarketTable
-        panelId={panelId}
-        activeTab={activeTab}
-        symbols={filteredSymbols}
-        searchQuery={searchQuery}
-        sortKey={sortKey}
-        sortDirection={sortDirection}
-        isLoading={isLoading}
-        isError={isError}
-        totalSnapshotCount={snapshotQuotes.length}
-        onSortToggle={handleSortToggle}
-        onClearSearch={handleClearSearch}
-        onRetry={handleRefresh}
-      />
+        <MarketTable
+          panelId={panelId}
+          activeTab={activeTab}
+          symbols={filteredSymbols}
+          searchQuery={searchQuery}
+          sortKey={sortKey}
+          sortDirection={sortDirection}
+          isLoading={isLoading}
+          isError={isError}
+          totalSnapshotCount={snapshotQuotes.length}
+          onSortToggle={handleSortToggle}
+          onClearSearch={handleClearSearch}
+          onRetry={handleRefresh}
+        />
+      </div>
     </section>
   );
 }
