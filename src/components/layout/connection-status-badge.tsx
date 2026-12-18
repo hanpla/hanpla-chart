@@ -2,41 +2,39 @@
 
 import { RotateCw } from "lucide-react";
 
+import { REALTIME_CONNECTION_STATUS } from "@/lib/market/realtime-types";
+import type { RealtimeConnectionStatus } from "@/lib/market/realtime-types";
 import { cn } from "@/lib/utils";
 
-export type ConnectionStatus =
-  | "CONNECTING"
-  | "CONNECTED"
-  | "RECONNECTING"
-  | "OFFLINE";
+export type ConnectionStatus = RealtimeConnectionStatus;
 
 export type ConnectionStatusBadgeProps = {
-  status: ConnectionStatus;
+  status: RealtimeConnectionStatus;
   onReconnect?: () => void;
   className?: string;
 };
 
 const STATUS_META: Record<
-  ConnectionStatus,
+  RealtimeConnectionStatus,
   { label: string; dotClassName: string; badgeClassName: string }
 > = {
-  CONNECTED: {
+  [REALTIME_CONNECTION_STATUS.CONNECTED]: {
     label: "Live",
     dotClassName: "bg-emerald-400",
     badgeClassName:
       "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
   },
-  CONNECTING: {
+  [REALTIME_CONNECTION_STATUS.CONNECTING]: {
     label: "Connecting",
     dotClassName: "bg-amber-400 animate-pulse",
     badgeClassName: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   },
-  RECONNECTING: {
+  [REALTIME_CONNECTION_STATUS.RECONNECTING]: {
     label: "Reconnecting",
     dotClassName: "bg-amber-400 animate-pulse",
     badgeClassName: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   },
-  OFFLINE: {
+  [REALTIME_CONNECTION_STATUS.OFFLINE]: {
     label: "Delayed",
     dotClassName: "bg-rose-400",
     badgeClassName: "border-rose-500/30 bg-rose-500/10 text-rose-300",
@@ -51,7 +49,8 @@ export function ConnectionStatusBadge({
   const meta = STATUS_META[status];
   const canReconnect =
     Boolean(onReconnect) &&
-    (status === "RECONNECTING" || status === "OFFLINE");
+    (status === REALTIME_CONNECTION_STATUS.RECONNECTING ||
+      status === REALTIME_CONNECTION_STATUS.OFFLINE);
 
   return (
     <div
@@ -72,10 +71,11 @@ export function ConnectionStatusBadge({
         <button
           type="button"
           onClick={onReconnect}
+          title="실시간 연결 재시도"
           aria-label="실시간 연결 재시도"
-          className="ml-0.5 inline-flex items-center rounded p-0.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current cursor-pointer"
+          className="ml-0.5 inline-flex cursor-pointer items-center rounded p-0.5 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current"
         >
-          <RotateCw className="h-3 w-3" />
+          <RotateCw className="h-3 w-3" aria-hidden="true" />
         </button>
       ) : null}
     </div>

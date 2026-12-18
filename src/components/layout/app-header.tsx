@@ -11,11 +11,30 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
+import { marketWsManager } from "@/lib/market/ws-manager";
 import { COLOR_SCHEME } from "@/lib/preferences/schema";
 import { useColorSchemeStore } from "@/lib/preferences/color-scheme-store";
 import { cn } from "@/lib/utils";
 
 import { ConnectionStatusBadge } from "./connection-status-badge";
+
+function LiveConnectionStatusBadge() {
+  const connectionStatus = useRealtimeQuoteStore(
+    (state) => state.connectionStatus,
+  );
+
+  const handleReconnect = () => {
+    marketWsManager.reconnectNow();
+  };
+
+  return (
+    <ConnectionStatusBadge
+      status={connectionStatus}
+      onReconnect={handleReconnect}
+    />
+  );
+}
 
 export type AppHeaderProps = {
   onOpenSearch?: () => void;
@@ -128,7 +147,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
             </TooltipContent>
           </Tooltip>
 
-          {connectionSlot ?? <ConnectionStatusBadge status="CONNECTING" />}
+          {connectionSlot ?? <LiveConnectionStatusBadge />}
         </div>
       </div>
     </header>
