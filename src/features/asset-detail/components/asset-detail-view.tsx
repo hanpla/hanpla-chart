@@ -2,14 +2,14 @@
 
 import { Activity, ArrowLeft, SearchX } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState } from "react";
+import type { KeyboardEvent, ReactNode } from "react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { StaleBanner } from "@/components/common/stale-banner";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ASSET_CLASS, CURRENCY } from "@/lib/market/schema";
-import type { AssetClass } from "@/lib/market/schema";
+import { cn } from "@/lib/utils";
 
 import { useAssetSummary } from "../hooks/use-asset-summary";
 import { useCandleChart } from "../hooks/use-candle-chart";
@@ -18,58 +18,42 @@ import {
   AssetSummaryHeaderSkeleton,
 } from "./asset-summary-header";
 import { CandleChart } from "./candle-chart";
+import { CryptoSidePanel } from "./crypto-side-panel";
+import type { CryptoMobileTab } from "./crypto-side-panel";
+import {
+  StockSnapshotPanel,
+  StockSnapshotPanelSkeleton,
+} from "./stock-snapshot-panel";
 
 export type AssetDetailViewProps = {
   symbol: string;
   sidePanel?: ReactNode;
 };
 
-type DefaultSidePanelProps = {
-  assetClass: AssetClass;
-};
+type MobileDetailTab = "chart" | "orderbook" | "trades" | "snapshot";
 
-function DefaultSidePanelPlaceholder({ assetClass }: DefaultSidePanelProps) {
-  const isCrypto = assetClass === ASSET_CLASS.CRYPTO;
+const CRYPTO_MOBILE_TABS: readonly {
+  value: CryptoMobileTab;
+  label: string;
+  panelId: string;
+}[] = [
+  { value: "chart", label: "차트", panelId: "asset-detail-chart-panel" },
+  { value: "orderbook", label: "호가", panelId: "asset-detail-side-panel" },
+  { value: "trades", label: "체결", panelId: "asset-detail-side-panel" },
+];
 
-  return (
-    <aside
-      aria-label={isCrypto ? "실시간 호가 및 체결 패널" : "종목 스냅샷 패널"}
-      className="flex min-h-[320px] flex-col justify-between rounded-xl border border-terminal-border bg-terminal-panel p-5 lg:min-h-[513px]"
-    >
-      <div>
-        <div className="flex items-center gap-2 text-sm font-semibold text-terminal-primary">
-          <Activity
-            className="h-4 w-4 text-terminal-secondary"
-            aria-hidden="true"
-          />
-          <span>
-            {isCrypto ? "실시간 호가창 · 체결 내역" : "시장 스냅샷 · 기간별 수익률"}
-          </span>
-        </div>
-        <p className="mt-2 text-xs leading-relaxed text-terminal-secondary">
-          {isCrypto
-            ? "업비트 WebSocket 기반 매수/매도 호가 Depth Bar 및 실시간 체결 스트림이 이 영역에 연결됩니다."
-            : "장 상태, 시가총액, 52주 가격 범위, 기간별 수익률 요약 카드가 이 영역에 표시됩니다."}
-        </p>
-      </div>
-
-      <div className="my-6 space-y-2.5">
-        {Array.from({ length: 6 }).map((_, idx) => (
-          <div key={idx} className="flex items-center justify-between gap-3">
-            <Skeleton className="h-3.5 w-20" />
-            <Skeleton className="h-3.5 w-24" />
-          </div>
-        ))}
-      </div>
-
-      <div className="rounded-lg border border-terminal-border/80 bg-terminal-bg/60 px-3 py-2 text-[11px] text-terminal-secondary">
-        Unit 5에서 실시간 보조 패널이 연동됩니다.
-      </div>
-    </aside>
-  );
-}
+const STOCK_MOBILE_TABS: readonly {
+  value: "chart" | "snapshot";
+  label: string;
+  panelId: string;
+}[] = [
+  { value: "chart", label: "차트", panelId: "asset-detail-chart-panel" },
+  { value: "snapshot", label: "종목 정보", panelId: "asset-detail-side-panel" },
+];
 
 export function AssetDetailView({ symbol, sidePanel }: AssetDetailViewProps) {
+  const [mobileTab, setMobileTab] = useState<MobileDetailTab>("chart");
+
   const summaryQuery = useAssetSummary(symbol);
   const { parsedSymbol, normalizedSymbol, isInvalidSymbol, isNotFound } =
     summaryQuery;
@@ -127,6 +111,7 @@ export function AssetDetailView({ symbol, sidePanel }: AssetDetailViewProps) {
   }
 
   const summaryData = summaryQuery.data;
+  const isCrypto = parsedSymbol.assetClass === ASSET_CLASS.CRYPTO;
   const currency =
     summaryData?.summary.quote.currency ??
     (parsedSymbol.assetClass === ASSET_CLASS.US_STOCK
@@ -135,6 +120,50 @@ export function AssetDetailView({ symbol, sidePanel }: AssetDetailViewProps) {
 
   const isStale = Boolean(summaryData?.isStale || candleChart.isStale);
   const staleUpdatedAt = summaryData?.updatedAt ?? candleChart.updatedAt;
+
+  const mobileTabs = isCrypto ? CRYPTO_MOBILE_TABS : STOCK_MOBILE_TABS;
+  const effectiveMobileTab: MobileDetailTab = isCrypto
+    ? mobileTab === "snapshot"
+      ? "chart"
+      : mobileTab
+    : mobileTab === "orderbook" || mobileTab === "trades"
+      ? "chart"
+      : mobileTab;
+
+  const effectiveCryptoMobileTab: CryptoMobileTab =
+    effectiveMobileTab === "orderbook" || effectiveMobileTab === "trades"
+      ? effectiveMobileTab
+      : "chart";
+
+  const handleMobileTabKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentIndex: number,
+  ) => {
+    let nextIndex: number | null = null;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % mobileTabs.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + mobileTabs.length) % mobileTabs.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = mobileTabs.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const targetTab = mobileTabs[nextIndex];
+      if (!targetTab) {
+        return;
+      }
+      setMobileTab(targetTab.value);
+      const tabEl = document.getElementById(
+        `asset-mobile-tab-${targetTab.value}`,
+      );
+      tabEl?.focus();
+    }
+  };
 
   const handleRetryAll = () => {
     void summaryQuery.refetch();
@@ -161,8 +190,46 @@ export function AssetDetailView({ symbol, sidePanel }: AssetDetailViewProps) {
         />
       )}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="min-w-0">
+      {/* Mobile View Switcher Tab Bar (hidden on lg+ where chart and side panel render side-by-side) */}
+      <div
+        role="tablist"
+        aria-label="종목 상세 패널 전환"
+        className="grid grid-flow-col auto-cols-fr gap-1 rounded-lg border border-terminal-border bg-terminal-panel p-1 lg:hidden"
+      >
+        {mobileTabs.map((tab, index) => {
+          const isSelected = effectiveMobileTab === tab.value;
+          return (
+            <button
+              key={tab.value}
+              id={`asset-mobile-tab-${tab.value}`}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              aria-controls={tab.panelId}
+              tabIndex={isSelected ? 0 : -1}
+              onClick={() => setMobileTab(tab.value)}
+              onKeyDown={(event) => handleMobileTabKeyDown(event, index)}
+              className={cn(
+                "cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
+                isSelected
+                  ? "bg-terminal-elevated text-terminal-primary"
+                  : "text-terminal-secondary hover:text-terminal-primary",
+              )}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div
+          id="asset-detail-chart-panel"
+          className={cn(
+            "min-w-0",
+            effectiveMobileTab !== "chart" && "hidden lg:block",
+          )}
+        >
           <CandleChart
             symbol={normalizedSymbol}
             assetClass={parsedSymbol.assetClass}
@@ -188,10 +255,27 @@ export function AssetDetailView({ symbol, sidePanel }: AssetDetailViewProps) {
           />
         </div>
 
-        <div className="min-w-0">
-          {sidePanel ?? (
-            <DefaultSidePanelPlaceholder assetClass={parsedSymbol.assetClass} />
+        <div
+          id="asset-detail-side-panel"
+          className={cn(
+            "min-w-0",
+            effectiveMobileTab === "chart" ? "hidden lg:block" : "block",
           )}
+        >
+          {sidePanel ??
+            (isCrypto ? (
+              <CryptoSidePanel
+                symbol={normalizedSymbol}
+                code={parsedSymbol.code}
+                currency={currency}
+                assetClass={parsedSymbol.assetClass}
+                mobileTab={effectiveCryptoMobileTab}
+              />
+            ) : summaryQuery.isLoading || !summaryData ? (
+              <StockSnapshotPanelSkeleton />
+            ) : (
+              <StockSnapshotPanel summary={summaryData.summary} />
+            ))}
         </div>
       </div>
     </section>
