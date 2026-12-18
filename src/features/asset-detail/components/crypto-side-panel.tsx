@@ -50,10 +50,7 @@ export function CryptoSidePanel({
   return (
     <aside
       aria-label="실시간 호가 및 체결 패널"
-      className={cn(
-        "overflow-hidden rounded-xl border border-terminal-border bg-terminal-panel",
-        className,
-      )}
+      className={cn("bg-terminal-panel", className)}
     >
       {/* Desktop: Radix Tabs switching between Orderbook and Trade Feed */}
       <Tabs.Root
@@ -61,17 +58,16 @@ export function CryptoSidePanel({
         onValueChange={handleDesktopTabChange}
         className="hidden lg:flex lg:flex-col"
       >
-        <div className="flex items-center justify-between border-b border-terminal-border px-3 py-2">
+        <div className="flex h-[41px] items-stretch justify-between border-b border-terminal-border bg-terminal-surface px-3">
           <Tabs.List
             aria-label="암호화폐 실시간 정보 탭"
-            className="inline-flex items-center gap-1 rounded-md bg-terminal-bg/70 p-0.5"
+            className="flex h-full items-stretch gap-4"
           >
             <Tabs.Trigger
               value="orderbook"
               className={cn(
-                "cursor-pointer rounded px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
-                "text-terminal-secondary hover:text-terminal-primary",
-                "data-[state=active]:bg-terminal-elevated data-[state=active]:text-terminal-primary",
+                "relative inline-flex cursor-pointer items-center text-xs font-medium text-terminal-secondary transition-colors duration-150 hover:text-terminal-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70",
+                "data-[state=active]:text-terminal-primary data-[state=active]:after:absolute data-[state=active]:after:inset-x-0 data-[state=active]:after:bottom-0 data-[state=active]:after:h-[2px] data-[state=active]:after:bg-accent",
               )}
             >
               호가창
@@ -79,16 +75,15 @@ export function CryptoSidePanel({
             <Tabs.Trigger
               value="trades"
               className={cn(
-                "cursor-pointer rounded px-2.5 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
-                "text-terminal-secondary hover:text-terminal-primary",
-                "data-[state=active]:bg-terminal-elevated data-[state=active]:text-terminal-primary",
+                "relative inline-flex cursor-pointer items-center text-xs font-medium text-terminal-secondary transition-colors duration-150 hover:text-terminal-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70",
+                "data-[state=active]:text-terminal-primary data-[state=active]:after:absolute data-[state=active]:after:inset-x-0 data-[state=active]:after:bottom-0 data-[state=active]:after:h-[2px] data-[state=active]:after:bg-accent",
               )}
             >
               실시간 체결
             </Tabs.Trigger>
           </Tabs.List>
 
-          <span className="flex items-center gap-1.5 text-[11px] text-terminal-secondary">
+          <span className="flex items-center gap-1.5 font-mono text-[10px] tracking-tight text-terminal-secondary">
             <span
               aria-hidden="true"
               className={cn(
@@ -97,15 +92,15 @@ export function CryptoSidePanel({
                   ? "bg-emerald-400"
                   : connectionStatus === REALTIME_CONNECTION_STATUS.OFFLINE
                     ? "bg-rose-400"
-                    : "bg-amber-400",
+                    : "bg-accent",
               )}
             />
             <span>
               {connectionStatus === REALTIME_CONNECTION_STATUS.OFFLINE
-                ? "오프라인"
+                ? "OFFLINE"
                 : connectionStatus === REALTIME_CONNECTION_STATUS.RECONNECTING
-                  ? "재연결 중"
-                  : "실시간 WS"}
+                  ? "RETRY"
+                  : "LIVE WS"}
             </span>
           </span>
         </div>

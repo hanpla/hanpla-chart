@@ -66,14 +66,14 @@ export function OrderbookPanelSkeleton({
   return (
     <div
       aria-label="호가창 로딩 중"
-      className={cn("flex h-[472px] flex-col justify-between", className)}
+      className={cn("flex h-[476px] flex-col justify-between", className)}
     >
-      <div className="flex items-center justify-between border-b border-terminal-border px-3 py-2 text-[11px] font-medium text-terminal-secondary">
+      <div className="flex h-7 items-center justify-between border-b border-terminal-border-subtle bg-terminal-panel px-3 text-[11px] font-medium text-terminal-secondary">
         <span>호가 ({ORDERBOOK_DISPLAY_LEVELS}단)</span>
         <span>잔량</span>
       </div>
 
-      <div className="flex-1 divide-y divide-terminal-border/30 px-3 py-1.5">
+      <div className="flex-1 divide-y divide-terminal-border-subtle/50 px-3 py-1">
         {Array.from({ length: ORDERBOOK_DISPLAY_LEVELS }).map((_, idx) => (
           <div
             key={`ask-skeleton-${idx}`}
@@ -85,12 +85,12 @@ export function OrderbookPanelSkeleton({
         ))}
       </div>
 
-      <div className="flex items-center justify-between border-y border-terminal-border bg-terminal-bg/70 px-3 py-1.5">
+      <div className="flex items-center justify-between border-y border-terminal-border bg-terminal-surface px-3 py-1.5">
         <Skeleton className="h-3 w-14" />
         <Skeleton className="h-3 w-24" />
       </div>
 
-      <div className="flex-1 divide-y divide-terminal-border/30 px-3 py-1.5">
+      <div className="flex-1 divide-y divide-terminal-border-subtle/50 px-3 py-1">
         {Array.from({ length: ORDERBOOK_DISPLAY_LEVELS }).map((_, idx) => (
           <div
             key={`bid-skeleton-${idx}`}
@@ -102,8 +102,8 @@ export function OrderbookPanelSkeleton({
         ))}
       </div>
 
-      <div className="border-t border-terminal-border bg-terminal-bg/40 px-3 py-2.5">
-        <Skeleton className="mb-1.5 h-1.5 w-full rounded-full" />
+      <div className="border-t border-terminal-border bg-terminal-surface px-3 py-2.5">
+        <Skeleton className="mb-1.5 h-1 w-full rounded-none" />
         <div className="flex items-center justify-between">
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-3 w-20" />
@@ -125,7 +125,7 @@ export function OrderbookPanel({
       <div className={cn("relative", className)}>
         <OrderbookPanelSkeleton />
         <div className="pointer-events-none absolute inset-x-0 bottom-14 flex justify-center">
-          <span className="rounded border border-terminal-border bg-terminal-bg/90 px-2.5 py-1 text-[11px] text-terminal-secondary">
+          <span className="rounded border border-terminal-border bg-terminal-surface/95 px-2.5 py-1 text-[11px] text-terminal-secondary">
             {connectionStatus === REALTIME_CONNECTION_STATUS.OFFLINE
               ? "네트워크 오프라인 — 호가 대기 중"
               : "실시간 호가 데이터를 수신하고 있습니다..."}
@@ -178,9 +178,9 @@ export function OrderbookPanel({
   return (
     <div
       aria-label="실시간 호가창"
-      className={cn("flex h-[472px] flex-col justify-between", className)}
+      className={cn("flex h-[476px] flex-col justify-between", className)}
     >
-      <div className="flex items-center justify-between border-b border-terminal-border px-3 py-2 text-[11px] font-medium text-terminal-secondary">
+      <div className="flex h-7 items-center justify-between border-b border-terminal-border-subtle bg-terminal-panel px-3 text-[11px] font-medium text-terminal-secondary">
         <span>호가 ({currency})</span>
         <span>잔량</span>
       </div>
@@ -199,7 +199,7 @@ export function OrderbookPanel({
             <div
               key={`ask-${level.price}`}
               role="listitem"
-              className="relative flex h-[19px] items-center justify-between overflow-hidden px-3"
+              className="relative flex h-[19px] items-center justify-between overflow-hidden px-3 transition-colors duration-100 hover:bg-terminal-elevated/40"
             >
               <div
                 aria-hidden="true"
@@ -209,14 +209,12 @@ export function OrderbookPanel({
                   transformOrigin: "right center",
                 }}
               />
-              <div className="relative z-10 flex items-center gap-1.5">
-                <span className="text-[10px] font-medium text-down">매도</span>
-                <span className="font-mono text-xs font-medium text-down tabular-nums">
-                  {formatPrice(level.price, currency, assetClass, {
-                    shouldShowSymbol: false,
-                  })}
-                </span>
-              </div>
+              <span className="relative z-10 font-mono text-xs font-medium text-down tabular-nums">
+                <span className="sr-only">매도 </span>
+                {formatPrice(level.price, currency, assetClass, {
+                  shouldShowSymbol: false,
+                })}
+              </span>
               <span className="relative z-10 font-mono text-xs text-terminal-primary tabular-nums">
                 {formatOrderSize(level.size)}
               </span>
@@ -226,7 +224,7 @@ export function OrderbookPanel({
       </div>
 
       {/* Best Ask / Bid Spread Strip */}
-      <div className="flex items-center justify-between border-y border-terminal-border bg-terminal-bg/80 px-3 py-1.5 text-[11px]">
+      <div className="flex items-center justify-between border-y border-terminal-border bg-terminal-surface px-3 py-1.5 text-[11px]">
         <span className="font-medium text-terminal-secondary">스프레드</span>
         <span className="font-mono font-medium text-terminal-primary tabular-nums">
           {spreadResult
@@ -251,7 +249,7 @@ export function OrderbookPanel({
             <div
               key={`bid-${level.price}`}
               role="listitem"
-              className="relative flex h-[19px] items-center justify-between overflow-hidden px-3"
+              className="relative flex h-[19px] items-center justify-between overflow-hidden px-3 transition-colors duration-100 hover:bg-terminal-elevated/40"
             >
               <div
                 aria-hidden="true"
@@ -261,14 +259,12 @@ export function OrderbookPanel({
                   transformOrigin: "right center",
                 }}
               />
-              <div className="relative z-10 flex items-center gap-1.5">
-                <span className="text-[10px] font-medium text-up">매수</span>
-                <span className="font-mono text-xs font-medium text-up tabular-nums">
-                  {formatPrice(level.price, currency, assetClass, {
-                    shouldShowSymbol: false,
-                  })}
-                </span>
-              </div>
+              <span className="relative z-10 font-mono text-xs font-medium text-up tabular-nums">
+                <span className="sr-only">매수 </span>
+                {formatPrice(level.price, currency, assetClass, {
+                  shouldShowSymbol: false,
+                })}
+              </span>
               <span className="relative z-10 font-mono text-xs text-terminal-primary tabular-nums">
                 {formatOrderSize(level.size)}
               </span>
@@ -278,10 +274,10 @@ export function OrderbookPanel({
       </div>
 
       {/* Total Ask vs Bid Summary Bar */}
-      <div className="border-t border-terminal-border bg-terminal-bg/50 px-3 py-2">
+      <div className="border-t border-terminal-border bg-terminal-surface px-3 py-2.5">
         <div
           aria-label={`매도 총잔량 ${askPressurePct}% 대 매수 총잔량 ${bidPressurePct}%`}
-          className="relative mb-1.5 h-1.5 w-full overflow-hidden rounded-full bg-terminal-elevated"
+          className="relative mb-1.5 h-1 w-full overflow-hidden bg-terminal-elevated"
         >
           <div
             aria-hidden="true"
@@ -301,20 +297,20 @@ export function OrderbookPanel({
           />
         </div>
 
-        <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums">
+        <div className="flex items-center justify-between gap-2 font-mono text-[11px] tabular-nums">
           <div className="flex items-center gap-1">
-            <span className="font-medium text-down">매도</span>
-            <span className="font-mono text-terminal-primary">
+            <span className="font-sans font-medium text-down">매도</span>
+            <span className="text-terminal-primary">
               {formatVolume(totalAskSize)}
             </span>
             <span className="text-terminal-secondary">({askPressurePct}%)</span>
           </div>
           <div className="flex items-center gap-1">
             <span className="text-terminal-secondary">({bidPressurePct}%)</span>
-            <span className="font-mono text-terminal-primary">
+            <span className="text-terminal-primary">
               {formatVolume(totalBidSize)}
             </span>
-            <span className="font-medium text-up">매수</span>
+            <span className="font-sans font-medium text-up">매수</span>
           </div>
         </div>
       </div>

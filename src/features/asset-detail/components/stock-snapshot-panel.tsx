@@ -1,8 +1,5 @@
 "use client";
 
-import { Clock } from "lucide-react";
-
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ASSET_CLASS, MARKET_SESSION } from "@/lib/market/schema";
 import type {
@@ -87,34 +84,34 @@ export function StockSnapshotPanelSkeleton({
     <aside
       aria-label="종목 스냅샷 로딩 중"
       className={cn(
-        "flex flex-col justify-between rounded-xl border border-terminal-border bg-terminal-panel p-4 lg:min-h-[513px]",
+        "flex flex-col justify-between bg-terminal-panel lg:min-h-[517px]",
         className,
       )}
     >
-      <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-terminal-border pb-3">
-          <div className="space-y-1.5">
-            <Skeleton className="h-4 w-28" />
-            <Skeleton className="h-3 w-36" />
+      <div>
+        <div className="flex items-center justify-between border-b border-terminal-border bg-terminal-surface px-4 py-2.5">
+          <div className="space-y-1">
+            <Skeleton className="h-3.5 w-24" />
+            <Skeleton className="h-3 w-32" />
           </div>
-          <Skeleton className="h-5 w-16 rounded" />
+          <Skeleton className="h-4 w-16" />
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          {Array.from({ length: 6 }).map((_, idx) => (
+        <div className="divide-y divide-terminal-border-subtle border-b border-terminal-border">
+          {Array.from({ length: 5 }).map((_, idx) => (
             <div
               key={`stat-skeleton-${idx}`}
-              className="rounded-lg border border-terminal-border/70 bg-terminal-bg/50 p-2.5"
+              className="flex items-center justify-between px-4 py-3"
             >
-              <Skeleton className="h-3 w-14" />
-              <Skeleton className="mt-1.5 h-4 w-20" />
+              <Skeleton className="h-3 w-16" />
+              <Skeleton className="h-3.5 w-24" />
             </div>
           ))}
         </div>
 
-        <div className="rounded-lg border border-terminal-border/70 bg-terminal-bg/50 p-3">
+        <div className="border-b border-terminal-border px-4 py-3.5">
           <Skeleton className="h-3 w-24" />
-          <Skeleton className="mt-3 h-2 w-full rounded-full" />
+          <Skeleton className="mt-3 h-1.5 w-full rounded-none" />
           <div className="mt-2 flex justify-between">
             <Skeleton className="h-3 w-16" />
             <Skeleton className="h-3 w-16" />
@@ -122,11 +119,16 @@ export function StockSnapshotPanelSkeleton({
         </div>
       </div>
 
-      <div className="mt-4 space-y-2 border-t border-terminal-border pt-3">
-        <Skeleton className="h-3.5 w-24" />
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3">
+      <div className="border-t border-terminal-border bg-terminal-surface/50">
+        <div className="px-4 py-2">
+          <Skeleton className="h-3 w-20" />
+        </div>
+        <div className="grid grid-cols-5 divide-x divide-terminal-border-subtle border-t border-terminal-border-subtle">
           {Array.from({ length: 5 }).map((_, idx) => (
-            <Skeleton key={`ret-skeleton-${idx}`} className="h-12 rounded-lg" />
+            <div key={`ret-skeleton-${idx}`} className="space-y-1.5 px-2 py-2.5">
+              <Skeleton className="mx-auto h-2.5 w-8" />
+              <Skeleton className="mx-auto h-3.5 w-10" />
+            </div>
           ))}
         </div>
       </div>
@@ -147,13 +149,10 @@ export function StockSnapshotPanel({
   const timezoneLabel =
     summary.timezone ?? (isUsStock ? "America/New_York" : "Asia/Seoul");
 
-  const sessionBadgeVariant =
-    quote.marketSession === MARKET_SESSION.OPEN
-      ? "up"
-      : quote.marketSession === MARKET_SESSION.PRE ||
-          quote.marketSession === MARKET_SESSION.POST
-        ? "warning"
-        : "muted";
+  const isOpenSession = quote.marketSession === MARKET_SESSION.OPEN;
+  const isExtendedSession =
+    quote.marketSession === MARKET_SESSION.PRE ||
+    quote.marketSession === MARKET_SESSION.POST;
 
   const marketCapFormatted =
     typeof summary.marketCap === "number" &&
@@ -200,65 +199,82 @@ export function StockSnapshotPanel({
     <aside
       aria-label="종목 스냅샷 및 기간별 수익률"
       className={cn(
-        "flex flex-col justify-between rounded-xl border border-terminal-border bg-terminal-panel p-4 lg:min-h-[513px]",
+        "flex flex-col justify-between bg-terminal-panel lg:min-h-[517px]",
         className,
       )}
     >
-      <div className="space-y-4">
+      <div>
         {/* Market Status Header */}
-        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-terminal-border pb-3">
-          <div>
+        <div className="flex items-start justify-between gap-2 border-b border-terminal-border bg-terminal-surface px-4 py-2.5">
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="text-sm font-semibold text-terminal-primary">
+              <h2 className="text-xs font-semibold tracking-tight text-terminal-primary">
                 시장 스냅샷
               </h2>
-              <Badge variant={sessionBadgeVariant}>{sessionLabel}</Badge>
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-[3px] border px-1.5 py-0.5 text-[10px] font-medium leading-none",
+                  isOpenSession
+                    ? "border-terminal-border bg-terminal-elevated text-terminal-primary"
+                    : isExtendedSession
+                      ? "border-accent-border bg-accent-subtle text-accent"
+                      : "border-terminal-border bg-terminal-bg text-terminal-secondary",
+                )}
+              >
+                {isOpenSession ? (
+                  <span
+                    aria-hidden="true"
+                    className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                  />
+                ) : null}
+                <span>{sessionLabel}</span>
+              </span>
             </div>
-            <p className="mt-1 text-[11px] text-terminal-secondary">
+            <p className="mt-1 truncate font-mono text-[10px] text-terminal-secondary">
               {exchangeLabel} · {timezoneLabel}
             </p>
           </div>
 
-          <span className="inline-flex items-center gap-1 rounded border border-terminal-border bg-terminal-bg/70 px-2 py-0.5 text-[11px] text-terminal-secondary">
-            <Clock className="h-3 w-3" aria-hidden="true" />
-            <span>30초 주기 스냅샷</span>
+          <span
+            title="30초 주기 스냅샷 갱신"
+            className="shrink-0 font-mono text-[10px] tracking-tight text-terminal-secondary"
+          >
+            30s SNAP
           </span>
         </div>
 
-        {/* Key Stats Grid */}
-        <div>
-          <h3 className="mb-2 text-xs font-medium text-terminal-secondary">
-            핵심 지표
-          </h3>
-          <dl className="grid grid-cols-2 gap-2.5">
-            {statItems.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-lg border border-terminal-border/80 bg-terminal-bg/50 px-3 py-2"
-              >
-                <dt className="text-[11px] text-terminal-secondary">
-                  {item.label}
-                </dt>
-                <dd className="mt-0.5 font-mono text-sm font-semibold text-terminal-primary tabular-nums">
-                  {item.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
+        {/* Key Stats Ledger */}
+        <dl
+          aria-label="핵심 지표"
+          className="divide-y divide-terminal-border-subtle border-b border-terminal-border"
+        >
+          {statItems.map((item) => (
+            <div
+              key={item.label}
+              className="flex items-center justify-between gap-3 px-4 py-2.5"
+            >
+              <dt className="text-xs text-terminal-secondary">{item.label}</dt>
+              <dd className="font-mono text-xs font-semibold text-terminal-primary tabular-nums">
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         {/* 52-Week Price Range Meter */}
-        <div className="rounded-lg border border-terminal-border/80 bg-terminal-bg/50 p-3">
+        <div className="px-4 py-3.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-medium text-terminal-secondary">
               52주 가격 범위
             </span>
             {hasFiftyTwoWeekRange ? (
               <span className="font-mono text-[11px] font-medium text-terminal-primary tabular-nums">
-                위치 {fiftyTwoWeekPct.toFixed(1)}%
+                {fiftyTwoWeekPct.toFixed(1)}%
               </span>
             ) : (
-              <span className="text-[11px] text-terminal-secondary">-</span>
+              <span className="font-mono text-[11px] text-terminal-secondary">
+                -
+              </span>
             )}
           </div>
 
@@ -284,12 +300,12 @@ export function StockSnapshotPanel({
                   quote.assetClass,
                   { shouldShowSymbol: true },
                 )} (${fiftyTwoWeekPct.toFixed(1)}%)`}
-                className="relative mt-2.5 h-2 w-full rounded-full bg-terminal-elevated"
+                className="relative mt-3 h-1.5 w-full bg-terminal-elevated"
               >
-                <div className="relative h-full w-full overflow-hidden rounded-full">
+                <div className="relative h-full w-full overflow-hidden">
                   <div
                     aria-hidden="true"
-                    className="absolute inset-y-0 left-0 w-full rounded-full bg-up/65"
+                    className="absolute inset-y-0 left-0 w-full bg-accent/70"
                     style={{
                       transform: `scaleX(${fiftyTwoWeekPct / 100})`,
                       transformOrigin: "left center",
@@ -298,14 +314,14 @@ export function StockSnapshotPanel({
                 </div>
                 <div
                   aria-hidden="true"
-                  className="absolute top-1/2 h-3 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-terminal-primary shadow-xs"
+                  className="absolute top-1/2 h-3 w-[2px] -translate-x-1/2 -translate-y-1/2 bg-terminal-primary"
                   style={{ left: `${fiftyTwoWeekPct.toFixed(2)}%` }}
                 />
               </div>
 
-              <div className="mt-2 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+              <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] tabular-nums">
                 <div>
-                  <span className="text-terminal-secondary">52주 최저 </span>
+                  <span className="text-terminal-secondary">최저 </span>
                   <span className="font-mono font-medium text-terminal-primary">
                     {formatPrice(
                       summary.fiftyTwoWeekLow,
@@ -316,7 +332,7 @@ export function StockSnapshotPanel({
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-terminal-secondary">52주 최고 </span>
+                  <span className="text-terminal-secondary">최고 </span>
                   <span className="font-mono font-medium text-terminal-primary">
                     {formatPrice(
                       summary.fiftyTwoWeekHigh,
@@ -336,12 +352,14 @@ export function StockSnapshotPanel({
         </div>
       </div>
 
-      {/* Period Returns Grid */}
-      <div className="mt-4 border-t border-terminal-border pt-3.5">
-        <h3 className="mb-2 text-xs font-medium text-terminal-secondary">
-          기간별 수익률
-        </h3>
-        <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-3">
+      {/* Period Returns Hairline Strip */}
+      <div className="border-t border-terminal-border bg-terminal-surface/50">
+        <div className="px-4 py-2">
+          <h3 className="text-[11px] font-medium text-terminal-secondary">
+            기간별 수익률
+          </h3>
+        </div>
+        <div className="grid grid-cols-5 divide-x divide-terminal-border-subtle border-t border-terminal-border-subtle">
           {PERIOD_RETURN_ITEMS.map((item) => {
             const returnVal = summary.periodReturns?.[item.key] ?? null;
             const isValid =
@@ -352,14 +370,14 @@ export function StockSnapshotPanel({
             return (
               <div
                 key={item.key}
-                className="rounded-lg border border-terminal-border/80 bg-terminal-bg/50 px-2.5 py-2"
+                className="flex min-w-0 flex-col items-center px-1 py-2.5 text-center"
               >
-                <div className="text-[11px] text-terminal-secondary">
+                <div className="text-[10px] text-terminal-secondary">
                   {item.label}
                 </div>
                 <div
                   className={cn(
-                    "mt-0.5 flex items-center gap-0.5 font-mono text-xs font-semibold tabular-nums",
+                    "mt-1 max-w-full truncate font-mono text-[11px] font-semibold tabular-nums",
                     isPositive
                       ? "text-up"
                       : isNegative
@@ -367,9 +385,7 @@ export function StockSnapshotPanel({
                         : "text-terminal-secondary",
                   )}
                 >
-                  {isPositive ? <span aria-hidden="true">▲</span> : null}
-                  {isNegative ? <span aria-hidden="true">▼</span> : null}
-                  <span>{isValid ? formatChangeRate(returnVal) : "-"}</span>
+                  {isValid ? formatChangeRate(returnVal) : "-"}
                 </div>
               </div>
             );
