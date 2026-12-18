@@ -1,0 +1,53 @@
+import type { Metadata } from "next";
+import { Inter, JetBrains_Mono } from "next/font/google";
+import type { ReactNode } from "react";
+
+import { AppFooter } from "@/components/layout/app-footer";
+import { AppHeader } from "@/components/layout/app-header";
+
+import { Providers } from "./providers";
+
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Hanpla Chart | 실시간 멀티-에셋 마켓 대시보드",
+  description:
+    "국내·미국 주식, 암호화폐, 김치 프리미엄 및 매크로 지표를 한 화면에서 모니터링하는 실시간 금융 터미널",
+};
+
+export type RootLayoutProps = {
+  children: ReactNode;
+};
+
+export default function RootLayout({ children }: RootLayoutProps) {
+  return (
+    <html
+      lang="ko"
+      data-color-scheme="kr"
+      suppressHydrationWarning
+      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="flex min-h-screen flex-col bg-terminal-bg font-sans text-terminal-primary antialiased">
+        <Providers>
+          <AppHeader />
+          <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-4">
+            {children}
+          </main>
+          <AppFooter />
+        </Providers>
+      </body>
+    </html>
+  );
+}

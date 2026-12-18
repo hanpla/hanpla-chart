@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), "Pretendard", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-panel: var(--terminal-panel);
+  --color-terminal-elevated: var(--terminal-elevated);
+  --color-terminal-border: var(--terminal-border);
+
+  --color-terminal-primary: var(--terminal-text-primary);
+  --color-terminal-secondary: var(--terminal-text-secondary);
+  --color-terminal-muted: var(--terminal-text-muted);
+
+  --color-up: var(--market-up);
+  --color-down: var(--market-down);
+  --color-up-subtle: var(--market-up-subtle);
+  --color-down-subtle: var(--market-down-subtle);
+}
+
+:root,
+html[data-color-scheme="kr"] {
+  --terminal-bg: #0b0e11;
+  --terminal-panel: #13171e;
+  --terminal-elevated: #1b212b;
+  --terminal-border: #232a36;
+
+  --terminal-text-primary: #eaecef;
+  --terminal-text-secondary: #8e97a6;
+  --terminal-text-muted: #5e6673;
+
+  --market-up: #f04452;
+  --market-down: #3182f6;
+  --market-up-subtle: rgba(240, 68, 82, 0.14);
+  --market-down-subtle: rgba(49, 130, 246, 0.14);
+
+  color-scheme: dark;
+}
+
+html[data-color-scheme="global"] {
+  --market-up: #0ecb81;
+  --market-down: #f6465d;
+  --market-up-subtle: rgba(14, 203, 129, 0.14);
+  --market-down-subtle: rgba(246, 70, 93, 0.14);
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--terminal-bg);
+    color: var(--terminal-text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  * {
+    border-color: var(--terminal-border);
+  }
+
+  /* Dark financial terminal scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #232a36 #0b0e11;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: #0b0e11;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #232a36;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #343d4d;
+  }
+}
