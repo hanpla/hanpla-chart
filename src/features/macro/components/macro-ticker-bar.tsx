@@ -27,9 +27,9 @@ export function MacroTickerBar() {
     <div
       role="region"
       aria-label="주요 매크로 지표"
-      className="h-9 border-b border-terminal-border bg-[#0E1217]"
+      className="h-8 border-b border-terminal-border bg-terminal-surface"
     >
-      <div className="mx-auto flex h-full max-w-[1600px] items-center px-4">
+      <div className="mx-auto flex h-full max-w-[1600px] items-center px-3 sm:px-5">
         {isLoading ? (
           <div
             aria-label="매크로 지표 로딩 중"
@@ -51,7 +51,7 @@ export function MacroTickerBar() {
               type="button"
               onClick={handleRetry}
               disabled={isFetching}
-              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-terminal-border bg-terminal-panel px-2 py-0.5 text-[11px] font-medium text-terminal-primary transition-colors hover:bg-terminal-elevated focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-terminal-primary disabled:opacity-50"
+              className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded border border-terminal-border bg-terminal-panel px-2 py-0.5 text-[11px] font-medium text-terminal-primary transition-colors duration-150 ease-out hover:bg-terminal-elevated focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70 disabled:opacity-50"
             >
               <RotateCw
                 className={`h-3 w-3 ${isFetching ? "animate-spin" : ""}`}
@@ -62,9 +62,12 @@ export function MacroTickerBar() {
           </div>
         ) : data ? (
           <div className="flex h-full w-full items-center overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <ul className="flex h-full min-w-max items-center gap-5 lg:w-full lg:justify-between">
+            <ul className="flex h-full min-w-max items-center divide-x divide-terminal-border-subtle lg:w-full lg:justify-between">
               {data.indicators.map((indicator) => (
-                <li key={indicator.id} className="flex shrink-0 items-center">
+                <li
+                  key={indicator.id}
+                  className="flex h-full shrink-0 items-center px-3.5 first:pl-0 last:pr-0 lg:flex-1 lg:justify-center lg:first:justify-start lg:last:justify-end"
+                >
                   <MacroTickerItem indicator={indicator} />
                 </li>
               ))}

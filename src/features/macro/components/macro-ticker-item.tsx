@@ -29,18 +29,18 @@ const getFearGreedPillClassName = (
   const normalized = subLabel?.toLowerCase() ?? "";
 
   if (normalized.includes("extreme fear") || (value !== null && value < 25)) {
-    return "border-rose-500/40 bg-rose-500/15 text-rose-300";
+    return "border-accent-border bg-accent-subtle text-accent";
   }
   if (normalized.includes("fear") || (value !== null && value < 45)) {
-    return "border-amber-500/40 bg-amber-500/15 text-amber-300";
+    return "border-accent-border bg-accent-subtle text-accent";
   }
   if (normalized.includes("extreme greed") || (value !== null && value > 75)) {
-    return "border-emerald-400/50 bg-emerald-500/20 text-emerald-200";
+    return "border-terminal-border bg-terminal-elevated text-terminal-primary";
   }
   if (normalized.includes("greed") || (value !== null && value > 55)) {
-    return "border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
+    return "border-terminal-border bg-terminal-elevated text-terminal-primary";
   }
-  return "border-terminal-border bg-terminal-elevated text-terminal-secondary";
+  return "border-terminal-border bg-terminal-surface text-terminal-secondary";
 };
 
 const formatFearGreedDelta = (delta: number): string => {
@@ -66,14 +66,14 @@ export function MacroTickerItem({ indicator }: MacroTickerItemProps) {
       : `마지막 갱신: ${TIME_FORMATTER.format(new Date(indicator.updatedAt))}`;
 
   return (
-    <div className="flex shrink-0 items-center gap-1.5 text-xs leading-none">
-      <span className="font-medium text-terminal-secondary">
+    <div className="flex shrink-0 items-center gap-1.5 text-[11px] leading-none">
+      <span className="font-medium tracking-tight text-terminal-secondary">
         {indicator.label}
       </span>
 
       <span
         className={cn(
-          "font-medium tabular-nums",
+          "font-mono font-semibold tabular-nums",
           indicator.isUnavailable
             ? "text-terminal-secondary"
             : "text-terminal-primary",
@@ -85,7 +85,7 @@ export function MacroTickerItem({ indicator }: MacroTickerItemProps) {
       {isFearGreed && !indicator.isUnavailable && indicator.subLabel ? (
         <span
           className={cn(
-            "inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-semibold leading-none",
+            "inline-flex items-center rounded-[3px] border px-1.5 py-0.5 font-mono text-[10px] font-medium leading-none tracking-tight",
             getFearGreedPillClassName(indicator.value, indicator.subLabel),
           )}
         >
@@ -98,11 +98,11 @@ export function MacroTickerItem({ indicator }: MacroTickerItemProps) {
           indicator.changeRate !== 0 ? (
             <span
               className={cn(
-                "inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums",
+                "inline-flex items-center gap-0.5 font-mono text-[11px] font-medium tabular-nums",
                 isPositive ? "text-up" : "text-down",
               )}
             >
-              <span aria-hidden="true" className="text-[9px]">
+              <span aria-hidden="true" className="text-[8px]">
                 {isPositive ? "▲" : "▼"}
               </span>
               <span>{formatFearGreedDelta(indicator.changeRate)}</span>
@@ -111,7 +111,7 @@ export function MacroTickerItem({ indicator }: MacroTickerItemProps) {
         ) : (
           <span
             className={cn(
-              "inline-flex items-center gap-0.5 text-[11px] font-medium tabular-nums",
+              "inline-flex items-center gap-0.5 font-mono text-[11px] font-medium tabular-nums",
               isPositive
                 ? "text-up"
                 : isNegative
@@ -120,7 +120,7 @@ export function MacroTickerItem({ indicator }: MacroTickerItemProps) {
             )}
           >
             {isPositive || isNegative ? (
-              <span aria-hidden="true" className="text-[9px]">
+              <span aria-hidden="true" className="text-[8px]">
                 {isPositive ? "▲" : "▼"}
               </span>
             ) : null}
@@ -135,16 +135,18 @@ export function MacroTickerItem({ indicator }: MacroTickerItemProps) {
             <button
               type="button"
               aria-label={`${indicator.label} 상태 안내: ${statusTooltipText}`}
-              className="inline-flex h-4 w-4 shrink-0 cursor-help items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-amber-400"
+              className="inline-flex h-4 w-4 shrink-0 cursor-help items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent"
             >
               <span
                 aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-amber-400"
+                className="h-1.5 w-1.5 rounded-full bg-accent"
               />
             </button>
           </TooltipTrigger>
           <TooltipContent side="bottom">
-            <p className="font-medium tabular-nums">{statusTooltipText}</p>
+            <p className="font-mono font-medium tabular-nums">
+              {statusTooltipText}
+            </p>
           </TooltipContent>
         </Tooltip>
       ) : null}

@@ -25,32 +25,32 @@ const STATUS_META: Record<
 > = {
   [REALTIME_CONNECTION_STATUS.IDLE]: {
     label: "Snapshot",
-    dotClassName: "bg-terminal-secondary",
+    dotClassName: "bg-terminal-muted",
     badgeClassName:
-      "border-terminal-border bg-terminal-elevated text-terminal-secondary",
+      "border-terminal-border bg-terminal-surface text-terminal-secondary",
   },
   [REALTIME_CONNECTION_STATUS.CONNECTED]: {
     label: "Live",
     dotClassName: "bg-emerald-400",
     badgeClassName:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+      "border-terminal-border bg-terminal-surface text-terminal-primary",
   },
   [REALTIME_CONNECTION_STATUS.CONNECTING]: {
     label: "Connecting",
     mobileLabel: "Sync",
-    dotClassName: "bg-amber-400 animate-pulse",
-    badgeClassName: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+    dotClassName: "bg-accent animate-pulse",
+    badgeClassName: "border-accent-border bg-accent-subtle text-accent",
   },
   [REALTIME_CONNECTION_STATUS.RECONNECTING]: {
     label: "Reconnecting",
     mobileLabel: "Retry",
-    dotClassName: "bg-amber-400 animate-pulse",
-    badgeClassName: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+    dotClassName: "bg-accent animate-pulse",
+    badgeClassName: "border-accent-border bg-accent-subtle text-accent",
   },
   [REALTIME_CONNECTION_STATUS.OFFLINE]: {
     label: "Delayed",
     dotClassName: "bg-rose-400",
-    badgeClassName: "border-rose-500/30 bg-rose-500/10 text-rose-300",
+    badgeClassName: "border-rose-500/35 bg-rose-500/10 text-rose-300",
   },
 };
 
@@ -70,7 +70,7 @@ export function ConnectionStatusBadge({
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-1 text-[11px] font-medium tabular-nums sm:gap-1.5 sm:px-2",
+        "inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded border px-1.5 font-mono text-[11px] font-medium tabular-nums transition-colors duration-150 sm:gap-1.5 sm:px-2",
         meta.badgeClassName,
         className,
       )}

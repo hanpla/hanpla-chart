@@ -1,6 +1,6 @@
 "use client";
 
-import { CandlestickChart, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -102,21 +102,35 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-panel/95 backdrop-blur">
-        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-1.5 px-2.5 sm:gap-3 sm:px-4">
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-5">
+      <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-bg/95">
+        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-5">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-6">
             <Link
               href="/"
               aria-label="Hanpla Chart 홈"
-              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold tracking-tight text-terminal-primary hover:opacity-90"
+              className="flex shrink-0 items-center gap-2 whitespace-nowrap transition-opacity duration-150 ease-out hover:opacity-90"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-terminal-border bg-terminal-elevated text-up">
-                <CandlestickChart className="h-4 w-4" aria-hidden="true" />
+              <svg
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0"
+              >
+                <rect x="2" y="7" width="3" height="7" rx="0.5" fill="#636978" />
+                <rect x="6.5" y="4" width="3" height="10" rx="0.5" fill="#F3F4F6" />
+                <rect x="11" y="2" width="3" height="12" rx="0.5" fill="#E5A93C" />
+              </svg>
+              <span className="hidden items-baseline gap-1.5 sm:inline-flex">
+                <span className="text-[13px] font-semibold tracking-[0.08em] text-terminal-primary">
+                  HANPLA
+                </span>
+                <span className="font-mono text-[10px] font-medium tracking-[0.14em] text-terminal-secondary">
+                  CHART
+                </span>
               </span>
-              <span className="hidden sm:inline">Hanpla Chart</span>
             </Link>
 
-            <nav aria-label="주 메뉴" className="flex items-center gap-0.5 sm:gap-1">
+            <nav aria-label="주 메뉴" className="flex h-12 items-stretch gap-0.5 sm:gap-3">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === "/"
@@ -129,10 +143,10 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "shrink-0 whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs font-medium transition-colors sm:px-2.5",
+                      "relative inline-flex shrink-0 items-center whitespace-nowrap px-1.5 text-xs font-medium transition-colors duration-150 sm:px-2.5",
                       isActive
-                        ? "bg-terminal-elevated text-terminal-primary"
-                        : "text-terminal-secondary hover:bg-terminal-elevated/60 hover:text-terminal-primary",
+                        ? "text-terminal-primary after:absolute after:inset-x-1 after:bottom-0 after:h-[2px] after:bg-accent"
+                        : "text-terminal-secondary hover:text-terminal-primary",
                     )}
                   >
                     {item.label}
@@ -149,7 +163,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
               size="sm"
               onClick={handleOpenSearch}
               aria-label="종목 검색 열기"
-              className="h-8 w-8 shrink-0 justify-center border-terminal-border bg-terminal-bg px-0 text-terminal-secondary hover:text-terminal-primary sm:w-52 sm:justify-between sm:px-2.5"
+              className="h-8 w-8 shrink-0 justify-center rounded border-terminal-border bg-terminal-surface px-0 text-terminal-secondary transition-colors duration-150 ease-out hover:border-[#2e323d] hover:bg-terminal-panel hover:text-terminal-primary sm:w-56 sm:justify-between sm:px-2.5"
             >
               <span className="flex items-center gap-1.5 truncate">
                 <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -157,7 +171,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                   종목 검색...
                 </span>
               </span>
-              <kbd className="hidden rounded border border-terminal-border bg-terminal-elevated px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary sm:inline-block">
+              <kbd className="hidden rounded-[3px] border border-terminal-border bg-terminal-bg px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary sm:inline-block">
                 / · ⌘K
               </kbd>
             </Button>
@@ -170,7 +184,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                   size="sm"
                   onClick={toggleColorScheme}
                   aria-label={`등락 색상 테마 전환 (현재: ${isKrScheme ? "한국형" : "글로벌형"})`}
-                  className="h-8 shrink-0 gap-1 whitespace-nowrap border-terminal-border bg-terminal-bg px-1.5 text-xs sm:gap-1.5 sm:px-2.5"
+                  className="h-8 shrink-0 gap-1 whitespace-nowrap rounded border-terminal-border bg-terminal-surface px-1.5 font-mono text-[11px] transition-colors duration-150 ease-out hover:border-[#2e323d] hover:bg-terminal-panel sm:gap-1.5 sm:px-2.5"
                 >
                   <span className="font-semibold text-terminal-primary">
                     {isKrScheme ? "KR" : "GLB"}

@@ -2,14 +2,7 @@
 
 import * as Dialog from "@radix-ui/react-dialog";
 import { useQuery } from "@tanstack/react-query";
-import {
-  Clock,
-  CornerDownLeft,
-  Search,
-  Sparkles,
-  Trash2,
-  X,
-} from "lucide-react";
+import { CornerDownLeft, Search, Trash2, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent as ReactKeyboardEvent } from "react";
@@ -59,11 +52,11 @@ const ASSET_BADGE_LABEL: Record<AssetClass, string> = {
 
 const ASSET_BADGE_CLASS: Record<AssetClass, string> = {
   [ASSET_CLASS.CRYPTO]:
-    "border-amber-500/30 bg-amber-500/15 text-amber-300",
+    "border-accent-border/70 bg-accent-subtle/60 text-accent",
   [ASSET_CLASS.US_STOCK]:
-    "border-sky-500/30 bg-sky-500/15 text-sky-300",
+    "border-terminal-border bg-terminal-elevated text-terminal-primary",
   [ASSET_CLASS.KR_STOCK]:
-    "border-emerald-500/30 bg-emerald-500/15 text-emerald-300",
+    "border-terminal-border bg-terminal-surface text-terminal-secondary",
 };
 
 const searchResponseSchema = z.object({
@@ -324,17 +317,17 @@ export function GlobalSearchDialog({
         onMouseEnter={() => setActiveIndex(index)}
         onClick={() => handleSelectItem(item)}
         className={cn(
-          "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors",
+          "flex w-full cursor-pointer items-center justify-between gap-3 border-l-2 px-3 py-2 text-left transition-colors duration-100",
           isActive
-            ? "bg-terminal-elevated text-terminal-primary"
-            : "text-terminal-primary hover:bg-terminal-elevated/60",
+            ? "border-l-accent bg-terminal-elevated text-terminal-primary"
+            : "border-l-transparent text-terminal-primary hover:bg-terminal-elevated/50",
         )}
       >
         <div className="flex min-w-0 items-center gap-2.5">
           <Badge
             variant="default"
             className={cn(
-              "w-11 shrink-0 justify-center px-1.5 py-0.5 text-[10px] font-semibold",
+              "w-10 shrink-0 justify-center font-mono text-[10px] font-semibold tracking-wider",
               ASSET_BADGE_CLASS[item.assetClass],
             )}
           >
@@ -380,20 +373,20 @@ export function GlobalSearchDialog({
   return (
     <Dialog.Root open={open} onOpenChange={handleOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs" />
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75" />
         <Dialog.Content
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             inputRef.current?.focus();
           }}
-          className="fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-xl border border-terminal-border bg-terminal-panel shadow-2xl focus:outline-none"
+          className="fixed top-[10vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 overflow-hidden rounded-md border border-[#2c303a] bg-terminal-panel shadow-2xl shadow-black/75 focus:outline-none"
         >
           <Dialog.Title className="sr-only">글로벌 종목 검색</Dialog.Title>
           <Dialog.Description className="sr-only">
             코인, 미국 주식, 국내 주식 티커 또는 종목명을 검색하여 상세 페이지로 이동합니다.
           </Dialog.Description>
 
-          <div className="flex items-center gap-2.5 border-b border-terminal-border px-3.5 py-3">
+          <div className="flex items-center gap-2.5 border-b border-terminal-border bg-terminal-surface px-3.5 py-3">
             <Search
               className="h-4 w-4 shrink-0 text-terminal-secondary"
               aria-hidden="true"
@@ -437,7 +430,7 @@ export function GlobalSearchDialog({
               <button
                 type="button"
                 aria-label="검색 닫기"
-                className="hidden cursor-pointer rounded border border-terminal-border bg-terminal-bg px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary transition-colors hover:text-terminal-primary sm:inline-block"
+                className="hidden cursor-pointer rounded-[3px] border border-terminal-border bg-terminal-bg px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary transition-colors duration-150 ease-out hover:text-terminal-primary sm:inline-block"
               >
                 ESC
               </button>
@@ -448,18 +441,18 @@ export function GlobalSearchDialog({
             id="global-search-listbox"
             role="listbox"
             aria-label="검색 결과"
-            className="max-h-[380px] overflow-y-auto p-2"
+            className="max-h-[380px] overflow-y-auto py-1.5"
           >
             {isSearchMode ? (
               shouldShowSearchSkeleton ? (
-                <div className="space-y-1.5 p-1">
+                <div className="space-y-1 py-1">
                   {Array.from({ length: 5 }).map((_, idx) => (
                     <div
                       key={idx}
-                      className="flex items-center justify-between gap-3 rounded-lg px-2 py-2"
+                      className="flex items-center justify-between gap-3 px-3 py-2"
                     >
                       <div className="flex items-center gap-2.5">
-                        <Skeleton className="h-5 w-11" />
+                        <Skeleton className="h-5 w-10" />
                         <div className="space-y-1">
                           <Skeleton className="h-3.5 w-28" />
                           <Skeleton className="h-3 w-36" />
@@ -478,31 +471,30 @@ export function GlobalSearchDialog({
                   &ldquo;{trimmedQuery}&rdquo;에 일치하는 종목이 없습니다.
                 </div>
               ) : (
-                <div className="space-y-0.5">
+                <div>
                   {navigableEntries.map((entry, idx) =>
                     renderResultRow(entry, idx),
                   )}
                 </div>
               )
             ) : (
-              <div className="space-y-3">
+              <div className="space-y-2">
                 {recentItems.length > 0 ? (
                   <div>
-                    <div className="flex items-center justify-between px-2.5 py-1">
-                      <span className="flex items-center gap-1.5 text-[11px] font-medium text-terminal-secondary">
-                        <Clock className="h-3 w-3" aria-hidden="true" />
-                        <span>최근 검색</span>
+                    <div className="flex items-center justify-between px-3 py-1.5">
+                      <span className="text-[10px] font-semibold tracking-[0.08em] text-terminal-secondary uppercase">
+                        최근 검색
                       </span>
                       <button
                         type="button"
                         onClick={handleClearRecent}
-                        className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-terminal-secondary transition-colors hover:bg-terminal-elevated hover:text-terminal-primary"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-terminal-secondary transition-colors duration-150 ease-out hover:bg-terminal-elevated hover:text-terminal-primary"
                       >
                         <Trash2 className="h-3 w-3" aria-hidden="true" />
                         <span>전체 삭제</span>
                       </button>
                     </div>
-                    <div className="mt-0.5 space-y-0.5">
+                    <div>
                       {recentItems.map((item, idx) =>
                         renderResultRow(
                           { key: `recent-${item.symbol}`, item },
@@ -514,11 +506,10 @@ export function GlobalSearchDialog({
                 ) : null}
 
                 <div>
-                  <div className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-medium text-terminal-secondary">
-                    <Sparkles className="h-3 w-3" aria-hidden="true" />
-                    <span>인기 종목</span>
+                  <div className="px-3 py-1.5 text-[10px] font-semibold tracking-[0.08em] text-terminal-secondary uppercase">
+                    주요 종목
                   </div>
-                  <div className="mt-0.5 space-y-0.5">
+                  <div>
                     {popularItems.map((item, idx) =>
                       renderResultRow(
                         { key: `popular-${item.symbol}`, item },
@@ -531,22 +522,22 @@ export function GlobalSearchDialog({
             )}
           </div>
 
-          <div className="flex items-center justify-between border-t border-terminal-border bg-terminal-bg/60 px-3.5 py-2 text-[11px] text-terminal-secondary">
+          <div className="flex items-center justify-between border-t border-terminal-border bg-terminal-surface px-3.5 py-2 text-[11px] text-terminal-secondary">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="rounded border border-terminal-border bg-terminal-elevated px-1 py-0.5 font-mono text-[10px]">
+                <kbd className="rounded-[3px] border border-terminal-border bg-terminal-elevated px-1 py-0.5 font-mono text-[10px]">
                   ↑↓
                 </kbd>
                 <span>이동</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="rounded border border-terminal-border bg-terminal-elevated px-1 py-0.5 font-mono text-[10px]">
+                <kbd className="rounded-[3px] border border-terminal-border bg-terminal-elevated px-1 py-0.5 font-mono text-[10px]">
                   ↵
                 </kbd>
                 <span>선택</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="rounded border border-terminal-border bg-terminal-elevated px-1 py-0.5 font-mono text-[10px]">
+                <kbd className="rounded-[3px] border border-terminal-border bg-terminal-elevated px-1 py-0.5 font-mono text-[10px]">
                   ESC
                 </kbd>
                 <span>닫기</span>
