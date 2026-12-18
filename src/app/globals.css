@@ -1,17 +1,23 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), "Pretendard", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --color-terminal-bg: var(--terminal-bg);
+  --color-terminal-surface: var(--terminal-surface);
   --color-terminal-panel: var(--terminal-panel);
   --color-terminal-elevated: var(--terminal-elevated);
   --color-terminal-border: var(--terminal-border);
+  --color-terminal-border-subtle: var(--terminal-border-subtle);
 
   --color-terminal-primary: var(--terminal-text-primary);
   --color-terminal-secondary: var(--terminal-text-secondary);
   --color-terminal-muted: var(--terminal-text-muted);
+
+  --color-accent: var(--terminal-accent);
+  --color-accent-subtle: var(--terminal-accent-subtle);
+  --color-accent-border: var(--terminal-accent-border);
 
   --color-up: var(--market-up);
   --color-down: var(--market-down);
@@ -21,28 +27,38 @@
 
 :root,
 html[data-color-scheme="kr"] {
-  --terminal-bg: #0b0e11;
-  --terminal-panel: #13171e;
-  --terminal-elevated: #1b212b;
-  --terminal-border: #232a36;
+  --terminal-bg: #09090b;
+  --terminal-surface: #0e0f12;
+  --terminal-panel: #111216;
+  --terminal-elevated: #181a20;
+  --terminal-border: #22252c;
+  --terminal-border-subtle: #191c22;
 
-  --terminal-text-primary: #eaecef;
-  --terminal-text-secondary: #8e97a6;
-  --terminal-text-muted: #5e6673;
+  --terminal-text-primary: #f3f4f6;
+  --terminal-text-secondary: #9096a4;
+  --terminal-text-muted: #636978;
 
-  --market-up: #f04452;
-  --market-down: #3182f6;
-  --market-up-subtle: rgba(240, 68, 82, 0.14);
-  --market-down-subtle: rgba(49, 130, 246, 0.14);
+  --terminal-accent: #e5a93c;
+  --terminal-accent-subtle: rgba(229, 169, 60, 0.12);
+  --terminal-accent-border: rgba(229, 169, 60, 0.32);
+
+  --market-up: #f24e5a;
+  --market-down: #3b8df6;
+  --market-up-subtle: rgba(242, 78, 90, 0.13);
+  --market-down-subtle: rgba(59, 141, 246, 0.13);
+
+  --scrollbar-thumb: #586070;
+  --scrollbar-track: #09090b;
 
   color-scheme: dark;
+  accent-color: var(--terminal-accent);
 }
 
 html[data-color-scheme="global"] {
-  --market-up: #0ecb81;
-  --market-down: #f6465d;
-  --market-up-subtle: rgba(14, 203, 129, 0.14);
-  --market-down-subtle: rgba(246, 70, 93, 0.14);
+  --market-up: #10c982;
+  --market-down: #f24e5a;
+  --market-up-subtle: rgba(16, 201, 130, 0.13);
+  --market-down-subtle: rgba(242, 78, 90, 0.13);
 }
 
 @layer base {
@@ -50,36 +66,33 @@ html[data-color-scheme="global"] {
   body {
     background-color: var(--terminal-bg);
     color: var(--terminal-text-primary);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  ::selection {
+    background-color: rgba(229, 169, 60, 0.24);
+    color: var(--terminal-text-primary);
+  }
+
   * {
     border-color: var(--terminal-border);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 
-  /* Dark financial terminal scrollbars */
-  * {
-    scrollbar-width: thin;
-    scrollbar-color: #232a36 #0b0e11;
-  }
+  @supports not (scrollbar-color: auto) {
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
 
-  *::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
+    *::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+    }
 
-  *::-webkit-scrollbar-track {
-    background: #0b0e11;
-  }
-
-  *::-webkit-scrollbar-thumb {
-    background-color: #232a36;
-    border-radius: 3px;
-  }
-
-  *::-webkit-scrollbar-thumb:hover {
-    background-color: #343d4d;
+    *::-webkit-scrollbar-thumb {
+      background-color: var(--scrollbar-thumb);
+      border-radius: 4px;
+    }
   }
 }

@@ -5,18 +5,18 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded text-xs font-medium transition-colors duration-150 ease-out focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70 focus-visible:border-accent/70 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-terminal-elevated text-terminal-primary border border-terminal-border hover:bg-terminal-border/80",
+          "bg-terminal-elevated text-terminal-primary border border-terminal-border hover:bg-[#20232b] hover:border-[#2e323d]",
         primary:
-          "bg-terminal-primary text-terminal-bg hover:bg-terminal-primary/90",
+          "bg-terminal-primary text-terminal-bg font-semibold hover:bg-white",
         ghost:
           "text-terminal-secondary hover:bg-terminal-elevated hover:text-terminal-primary",
         outline:
-          "border border-terminal-border bg-transparent text-terminal-primary hover:bg-terminal-elevated",
+          "border border-terminal-border bg-terminal-surface text-terminal-primary hover:bg-terminal-elevated hover:border-[#2e323d]",
       },
       size: {
         default: "h-8 px-3 py-1.5",

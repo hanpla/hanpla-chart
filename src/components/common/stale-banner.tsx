@@ -37,18 +37,18 @@ export function StaleBanner({
       role="status"
       aria-live="polite"
       className={cn(
-        "flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs",
+        "flex flex-wrap items-center justify-between gap-2 rounded-sm border border-accent-border border-l-2 border-l-accent bg-accent-subtle px-3 py-2 text-xs",
         className,
       )}
     >
-      <div className="flex min-w-0 items-center gap-2 text-amber-200">
+      <div className="flex min-w-0 items-center gap-2 text-terminal-primary">
         <AlertTriangle
-          className="h-3.5 w-3.5 shrink-0 text-amber-400"
+          className="h-3.5 w-3.5 shrink-0 text-accent"
           aria-hidden="true"
         />
         <span className="truncate">{message}</span>
         {formattedTime ? (
-          <span className="shrink-0 text-[11px] text-amber-300/90 tabular-nums">
+          <span className="shrink-0 font-mono text-[11px] text-terminal-secondary tabular-nums">
             (마지막 갱신 {formattedTime})
           </span>
         ) : null}
@@ -61,7 +61,7 @@ export function StaleBanner({
           size="sm"
           onClick={onRetry}
           disabled={isRetrying}
-          className="h-7 shrink-0 border-amber-500/40 bg-terminal-panel/80 px-2.5 text-[11px] text-amber-200 hover:bg-terminal-elevated hover:text-amber-100"
+          className="h-7 shrink-0 border-accent-border bg-terminal-panel/90 px-2.5 text-[11px] text-terminal-primary hover:border-accent/60 hover:bg-terminal-elevated"
         >
           <RotateCw
             className={cn("h-3 w-3", isRetrying && "animate-spin")}
