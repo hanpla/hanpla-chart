@@ -3,14 +3,18 @@
 import { CandlestickChart, Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
+import { GlobalSearchDialog } from "@/components/common/global-search-dialog";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useKeyboardShortcut } from "@/hooks/use-keyboard-shortcut";
+import type { KeyboardShortcutConfig } from "@/hooks/use-keyboard-shortcut";
 import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
 import { marketWsManager } from "@/lib/market/ws-manager";
 import { COLOR_SCHEME } from "@/lib/preferences/schema";
@@ -46,110 +50,158 @@ const NAV_ITEMS = [
   { href: "/compare", label: "수익률 비교" },
 ] as const;
 
+const SEARCH_SHORTCUTS: readonly KeyboardShortcutConfig[] = [
+  {
+    key: "k",
+    isCtrlOrMeta: true,
+    isAlt: false,
+    shouldIgnoreInputs: false,
+    shouldPreventDefault: true,
+  },
+  {
+    key: "/",
+    isCtrlOrMeta: false,
+    isAlt: false,
+    isShift: false,
+    shouldIgnoreInputs: true,
+    shouldPreventDefault: true,
+  },
+];
+
 export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
   const pathname = usePathname();
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const colorScheme = useColorSchemeStore((state) => state.colorScheme);
   const toggleColorScheme = useColorSchemeStore(
     (state) => state.toggleColorScheme,
   );
 
+  const handleOpenSearch = () => {
+    setIsSearchOpen(true);
+    onOpenSearch?.();
+  };
+
+  useKeyboardShortcut(SEARCH_SHORTCUTS, (event) => {
+    if (event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey)) {
+      setIsSearchOpen((prev) => {
+        const next = !prev;
+        if (next) {
+          onOpenSearch?.();
+        }
+        return next;
+      });
+      return;
+    }
+
+    if (!isSearchOpen) {
+      handleOpenSearch();
+    }
+  });
+
   const isKrScheme = colorScheme === COLOR_SCHEME.KR;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-panel/95 backdrop-blur">
-      <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-3 px-4">
-        <div className="flex items-center gap-6">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm font-semibold tracking-tight text-terminal-primary hover:opacity-90"
-          >
-            <span className="flex h-7 w-7 items-center justify-center rounded-md border border-terminal-border bg-terminal-elevated text-up">
-              <CandlestickChart className="h-4 w-4" aria-hidden="true" />
-            </span>
-            <span>Hanpla Chart</span>
-          </Link>
+    <>
+      <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-panel/95 backdrop-blur">
+        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-3 px-4">
+          <div className="flex items-center gap-6">
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-terminal-primary hover:opacity-90"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-md border border-terminal-border bg-terminal-elevated text-up">
+                <CandlestickChart className="h-4 w-4" aria-hidden="true" />
+              </span>
+              <span>Hanpla Chart</span>
+            </Link>
 
-          <nav aria-label="주 메뉴" className="flex items-center gap-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
+            <nav aria-label="주 메뉴" className="flex items-center gap-1">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={cn(
-                    "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
-                    isActive
-                      ? "bg-terminal-elevated text-terminal-primary"
-                      : "text-terminal-secondary hover:bg-terminal-elevated/60 hover:text-terminal-primary",
-                  )}
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={isActive ? "page" : undefined}
+                    className={cn(
+                      "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      isActive
+                        ? "bg-terminal-elevated text-terminal-primary"
+                        : "text-terminal-secondary hover:bg-terminal-elevated/60 hover:text-terminal-primary",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleOpenSearch}
+              aria-label="종목 검색 열기"
+              className="h-8 w-44 justify-between border-terminal-border bg-terminal-bg px-2.5 text-terminal-secondary hover:text-terminal-primary sm:w-56"
+            >
+              <span className="flex items-center gap-1.5 truncate">
+                <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate text-xs">종목 검색...</span>
+              </span>
+              <kbd className="hidden rounded border border-terminal-border bg-terminal-elevated px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary sm:inline-block">
+                / · ⌘K
+              </kbd>
+            </Button>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={toggleColorScheme}
+                  aria-label={`등락 색상 테마 전환 (현재: ${isKrScheme ? "한국형" : "글로벌형"})`}
+                  className="h-8 gap-1.5 border-terminal-border bg-terminal-bg px-2.5 text-xs"
                 >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </nav>
+                  <span className="font-semibold text-terminal-primary">
+                    {isKrScheme ? "KR" : "GLB"}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="flex items-center gap-0.5 text-[10px] leading-none"
+                  >
+                    <span className="text-up">▲</span>
+                    <span className="text-down">▼</span>
+                  </span>
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p className="font-medium">
+                  {isKrScheme
+                    ? "한국형 색상 (상승 빨강 / 하락 파랑)"
+                    : "글로벌형 색상 (상승 초록 / 하락 빨강)"}
+                </p>
+                <p className="mt-0.5 text-[11px] text-terminal-secondary">
+                  클릭하여 등락 색상 컨벤션 전환
+                </p>
+              </TooltipContent>
+            </Tooltip>
+
+            {connectionSlot ?? <LiveConnectionStatusBadge />}
+          </div>
         </div>
+      </header>
 
-        <div className="flex items-center gap-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onOpenSearch}
-            aria-label="종목 검색 열기"
-            className="h-8 w-44 justify-between border-terminal-border bg-terminal-bg px-2.5 text-terminal-secondary hover:text-terminal-primary sm:w-56"
-          >
-            <span className="flex items-center gap-1.5 truncate">
-              <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate text-xs">종목 검색...</span>
-            </span>
-            <kbd className="hidden rounded border border-terminal-border bg-terminal-elevated px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary sm:inline-block">
-              / · ⌘K
-            </kbd>
-          </Button>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={toggleColorScheme}
-                aria-label={`등락 색상 테마 전환 (현재: ${isKrScheme ? "한국형" : "글로벌형"})`}
-                className="h-8 gap-1.5 border-terminal-border bg-terminal-bg px-2.5 text-xs"
-              >
-                <span className="font-semibold text-terminal-primary">
-                  {isKrScheme ? "KR" : "GLB"}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="flex items-center gap-0.5 text-[10px] leading-none"
-                >
-                  <span className="text-up">▲</span>
-                  <span className="text-down">▼</span>
-                </span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>
-              <p className="font-medium">
-                {isKrScheme
-                  ? "한국형 색상 (상승 빨강 / 하락 파랑)"
-                  : "글로벌형 색상 (상승 초록 / 하락 빨강)"}
-              </p>
-              <p className="mt-0.5 text-[11px] text-terminal-secondary">
-                클릭하여 등락 색상 컨벤션 전환
-              </p>
-            </TooltipContent>
-          </Tooltip>
-
-          {connectionSlot ?? <LiveConnectionStatusBadge />}
-        </div>
-      </div>
-    </header>
+      <GlobalSearchDialog
+        open={isSearchOpen}
+        onOpenChange={setIsSearchOpen}
+      />
+    </>
   );
 }
