@@ -50,7 +50,7 @@ export const MA_SERIES_CONFIG: readonly {
   label: string;
   color: string;
 }[] = [
-  { key: "ma5", period: 5, label: "MA5", color: "#F59E0B" },
-  { key: "ma20", period: 20, label: "MA20", color: "#38BDF8" },
-  { key: "ma60", period: 60, label: "MA60", color: "#A855F7" },
+  { key: "ma5", period: 5, label: "MA5", color: "#E5A93C" },
+  { key: "ma20", period: 20, label: "MA20", color: "#60A5FA" },
+  { key: "ma60", period: 60, label: "MA60", color: "#D9826C" },
 ] as const;

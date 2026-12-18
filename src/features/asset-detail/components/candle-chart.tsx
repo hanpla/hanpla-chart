@@ -74,17 +74,17 @@ type SchemePalette = {
 };
 
 const KR_PALETTE: SchemePalette = {
-  up: "#F04452",
-  down: "#3182F6",
-  volUp: "rgba(240, 68, 82, 0.35)",
-  volDown: "rgba(49, 130, 246, 0.35)",
+  up: "#F24E5A",
+  down: "#3B8DF6",
+  volUp: "rgba(242, 78, 90, 0.32)",
+  volDown: "rgba(59, 141, 246, 0.32)",
 };
 
 const GLOBAL_PALETTE: SchemePalette = {
-  up: "#0ECB81",
-  down: "#F6465D",
-  volUp: "rgba(14, 203, 129, 0.35)",
-  volDown: "rgba(246, 70, 93, 0.35)",
+  up: "#10C982",
+  down: "#F24E5A",
+  volUp: "rgba(16, 201, 130, 0.32)",
+  volDown: "rgba(242, 78, 90, 0.32)",
 };
 
 const getSchemePalette = (scheme: ColorScheme): SchemePalette =>
@@ -201,32 +201,32 @@ export function CandleChart({
       width: container.clientWidth,
       height: container.clientHeight,
       layout: {
-        background: { type: ColorType.Solid, color: "#13171E" },
-        textColor: "#8E97A6",
+        background: { type: ColorType.Solid, color: "#111216" },
+        textColor: "#9096A4",
         fontFamily:
           'var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace',
         fontSize: 11,
       },
       grid: {
-        vertLines: { color: "rgba(35, 42, 54, 0.55)" },
-        horzLines: { color: "rgba(35, 42, 54, 0.55)" },
+        vertLines: { color: "rgba(34, 37, 44, 0.45)" },
+        horzLines: { color: "rgba(34, 37, 44, 0.45)" },
       },
       crosshair: {
         mode: CrosshairMode.Normal,
         vertLine: {
-          color: "rgba(142, 151, 166, 0.45)",
-          labelBackgroundColor: "#1B212B",
+          color: "rgba(144, 150, 164, 0.4)",
+          labelBackgroundColor: "#181A20",
         },
         horzLine: {
-          color: "rgba(142, 151, 166, 0.45)",
-          labelBackgroundColor: "#1B212B",
+          color: "rgba(144, 150, 164, 0.4)",
+          labelBackgroundColor: "#181A20",
         },
       },
       rightPriceScale: {
-        borderColor: "#232A36",
+        borderColor: "#22252C",
       },
       timeScale: {
-        borderColor: "#232A36",
+        borderColor: "#22252C",
         timeVisible: true,
         secondsVisible: false,
       },
@@ -623,13 +623,14 @@ export function CandleChart({
   const hoveredCandle =
     hoveredState?.seriesKey === seriesKey ? hoveredState.candle : null;
   const activeLegendCandle = hoveredCandle ?? latestLegendCandle;
+  const hasLegendData = activeLegendCandle !== null && candles.length > 0;
   const isLegendUp =
     activeLegendCandle !== null &&
     activeLegendCandle.close >= activeLegendCandle.open;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-terminal-border bg-terminal-panel">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-terminal-border px-3.5 py-2.5">
+    <div className="flex flex-col bg-terminal-panel">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-terminal-border bg-terminal-surface px-3 py-2">
         <div
           role="group"
           aria-label="차트 타임프레임 선택"
@@ -644,10 +645,10 @@ export function CandleChart({
                 onClick={() => onIntervalChange(item)}
                 aria-pressed={isSelected}
                 className={cn(
-                  "cursor-pointer rounded px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
+                  "cursor-pointer rounded-[3px] border px-2 py-1 font-mono text-[11px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70",
                   isSelected
-                    ? "bg-terminal-elevated text-terminal-primary"
-                    : "text-terminal-secondary hover:bg-terminal-elevated/60 hover:text-terminal-primary",
+                    ? "border-accent-border/60 bg-accent-subtle text-accent"
+                    : "border-transparent text-terminal-secondary hover:bg-terminal-elevated/60 hover:text-terminal-primary",
                 )}
               >
                 {CANDLE_INTERVAL_LABEL[item]}
@@ -658,7 +659,7 @@ export function CandleChart({
 
         <div className="flex flex-wrap items-center gap-1.5">
           {isLoadingMore ? (
-            <span className="mr-1 text-[11px] text-terminal-secondary">
+            <span className="mr-1 font-mono text-[11px] text-terminal-secondary">
               과거 데이터 로드 중...
             </span>
           ) : null}
@@ -672,15 +673,15 @@ export function CandleChart({
                 onClick={() => onToggleMa(ma.key)}
                 aria-pressed={isVisible}
                 className={cn(
-                  "inline-flex cursor-pointer items-center gap-1.5 rounded border px-2 py-1 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terminal-secondary/60",
+                  "inline-flex cursor-pointer items-center gap-1.5 rounded-[3px] border px-2 py-1 font-mono text-[11px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70",
                   isVisible
                     ? "border-terminal-border bg-terminal-elevated text-terminal-primary"
-                    : "border-transparent bg-terminal-bg/60 text-terminal-secondary hover:border-terminal-border hover:text-terminal-primary",
+                    : "border-transparent bg-transparent text-terminal-secondary hover:border-terminal-border hover:text-terminal-primary",
                 )}
               >
                 <span
                   aria-hidden="true"
-                  className="h-2 w-2 rounded-full"
+                  className="h-[2px] w-2.5 shrink-0"
                   style={{
                     backgroundColor: ma.color,
                     opacity: isVisible ? 1 : 0.35,
@@ -693,78 +694,107 @@ export function CandleChart({
         </div>
       </div>
 
-      <div className="relative h-[460px] w-full bg-terminal-panel">
+      <div
+        aria-live="off"
+        className="flex min-h-7 flex-wrap items-center gap-x-4 gap-y-1 border-b border-terminal-border-subtle bg-terminal-panel px-3 py-1 font-mono text-[11px] tabular-nums"
+      >
+        <span className="text-terminal-secondary">
+          O{" "}
+          <span
+            className={cn(
+              "font-medium",
+              hasLegendData
+                ? isLegendUp
+                  ? "text-up"
+                  : "text-down"
+                : "text-terminal-secondary",
+            )}
+          >
+            {hasLegendData && activeLegendCandle
+              ? formatPrice(activeLegendCandle.open, currency, assetClass, {
+                  shouldShowSymbol: false,
+                })
+              : "-"}
+          </span>
+        </span>
+        <span className="text-terminal-secondary">
+          H{" "}
+          <span
+            className={cn(
+              "font-medium",
+              hasLegendData
+                ? isLegendUp
+                  ? "text-up"
+                  : "text-down"
+                : "text-terminal-secondary",
+            )}
+          >
+            {hasLegendData && activeLegendCandle
+              ? formatPrice(activeLegendCandle.high, currency, assetClass, {
+                  shouldShowSymbol: false,
+                })
+              : "-"}
+          </span>
+        </span>
+        <span className="text-terminal-secondary">
+          L{" "}
+          <span
+            className={cn(
+              "font-medium",
+              hasLegendData
+                ? isLegendUp
+                  ? "text-up"
+                  : "text-down"
+                : "text-terminal-secondary",
+            )}
+          >
+            {hasLegendData && activeLegendCandle
+              ? formatPrice(activeLegendCandle.low, currency, assetClass, {
+                  shouldShowSymbol: false,
+                })
+              : "-"}
+          </span>
+        </span>
+        <span className="text-terminal-secondary">
+          C{" "}
+          <span
+            className={cn(
+              "font-medium",
+              hasLegendData
+                ? isLegendUp
+                  ? "text-up"
+                  : "text-down"
+                : "text-terminal-secondary",
+            )}
+          >
+            {hasLegendData && activeLegendCandle
+              ? formatPrice(activeLegendCandle.close, currency, assetClass, {
+                  shouldShowSymbol: false,
+                })
+              : "-"}
+          </span>
+        </span>
+        <span className="text-terminal-secondary">
+          Vol{" "}
+          <span
+            className={cn(
+              "font-medium",
+              hasLegendData ? "text-terminal-primary" : "text-terminal-secondary",
+            )}
+          >
+            {hasLegendData && activeLegendCandle
+              ? formatVolume(activeLegendCandle.volume)
+              : "-"}
+          </span>
+        </span>
+      </div>
+
+      <div className="relative h-[448px] w-full bg-terminal-panel">
         <div
           ref={containerRef}
           aria-label={`${symbol} 캔들스틱 차트`}
           className="h-full w-full"
         />
-
-        {activeLegendCandle && candles.length > 0 ? (
-          <div
-            aria-live="off"
-            className="pointer-events-none absolute top-2.5 left-3 z-10 flex flex-wrap items-center gap-x-3 gap-y-1 rounded border border-terminal-border/70 bg-terminal-bg/80 px-2.5 py-1 text-[11px] backdrop-blur-xs"
-          >
-            <span className="text-terminal-secondary">
-              O{" "}
-              <span
-                className={cn(
-                  "font-mono font-medium tabular-nums",
-                  isLegendUp ? "text-up" : "text-down",
-                )}
-              >
-                {formatPrice(activeLegendCandle.open, currency, assetClass, {
-                  shouldShowSymbol: false,
-                })}
-              </span>
-            </span>
-            <span className="text-terminal-secondary">
-              H{" "}
-              <span
-                className={cn(
-                  "font-mono font-medium tabular-nums",
-                  isLegendUp ? "text-up" : "text-down",
-                )}
-              >
-                {formatPrice(activeLegendCandle.high, currency, assetClass, {
-                  shouldShowSymbol: false,
-                })}
-              </span>
-            </span>
-            <span className="text-terminal-secondary">
-              L{" "}
-              <span
-                className={cn(
-                  "font-mono font-medium tabular-nums",
-                  isLegendUp ? "text-up" : "text-down",
-                )}
-              >
-                {formatPrice(activeLegendCandle.low, currency, assetClass, {
-                  shouldShowSymbol: false,
-                })}
-              </span>
-            </span>
-            <span className="text-terminal-secondary">
-              C{" "}
-              <span
-                className={cn(
-                  "font-mono font-medium tabular-nums",
-                  isLegendUp ? "text-up" : "text-down",
-                )}
-              >
-                {formatPrice(activeLegendCandle.close, currency, assetClass, {
-                  shouldShowSymbol: false,
-                })}
-              </span>
-            </span>
-            <span className="text-terminal-secondary">
-              Vol{" "}
-              <span className="font-mono font-medium text-terminal-primary tabular-nums">
-                {formatVolume(activeLegendCandle.volume)}
-              </span>
-            </span>
-          </div>
-        ) : null}
 
         {isLoading && candles.length === 0 ? (
           <div className="absolute inset-0 z-20 flex flex-col justify-between bg-terminal-panel p-4">
