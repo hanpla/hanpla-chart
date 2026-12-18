@@ -103,19 +103,20 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-panel/95 backdrop-blur">
-        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-3 px-4">
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-1.5 px-2.5 sm:gap-3 sm:px-4">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-5">
             <Link
               href="/"
-              className="flex items-center gap-2 text-sm font-semibold tracking-tight text-terminal-primary hover:opacity-90"
+              aria-label="Hanpla Chart 홈"
+              className="flex shrink-0 items-center gap-1.5 whitespace-nowrap text-sm font-semibold tracking-tight text-terminal-primary hover:opacity-90"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-md border border-terminal-border bg-terminal-elevated text-up">
                 <CandlestickChart className="h-4 w-4" aria-hidden="true" />
               </span>
-              <span>Hanpla Chart</span>
+              <span className="hidden sm:inline">Hanpla Chart</span>
             </Link>
 
-            <nav aria-label="주 메뉴" className="flex items-center gap-1">
+            <nav aria-label="주 메뉴" className="flex items-center gap-0.5 sm:gap-1">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === "/"
@@ -128,7 +129,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+                      "shrink-0 whitespace-nowrap rounded-md px-1.5 py-1.5 text-xs font-medium transition-colors sm:px-2.5",
                       isActive
                         ? "bg-terminal-elevated text-terminal-primary"
                         : "text-terminal-secondary hover:bg-terminal-elevated/60 hover:text-terminal-primary",
@@ -141,18 +142,20 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <Button
               type="button"
               variant="outline"
               size="sm"
               onClick={handleOpenSearch}
               aria-label="종목 검색 열기"
-              className="h-8 w-44 justify-between border-terminal-border bg-terminal-bg px-2.5 text-terminal-secondary hover:text-terminal-primary sm:w-56"
+              className="h-8 w-8 shrink-0 justify-center border-terminal-border bg-terminal-bg px-0 text-terminal-secondary hover:text-terminal-primary sm:w-52 sm:justify-between sm:px-2.5"
             >
               <span className="flex items-center gap-1.5 truncate">
                 <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="truncate text-xs">종목 검색...</span>
+                <span className="hidden truncate text-xs sm:inline">
+                  종목 검색...
+                </span>
               </span>
               <kbd className="hidden rounded border border-terminal-border bg-terminal-elevated px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary sm:inline-block">
                 / · ⌘K
@@ -167,7 +170,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                   size="sm"
                   onClick={toggleColorScheme}
                   aria-label={`등락 색상 테마 전환 (현재: ${isKrScheme ? "한국형" : "글로벌형"})`}
-                  className="h-8 gap-1.5 border-terminal-border bg-terminal-bg px-2.5 text-xs"
+                  className="h-8 shrink-0 gap-1 whitespace-nowrap border-terminal-border bg-terminal-bg px-1.5 text-xs sm:gap-1.5 sm:px-2.5"
                 >
                   <span className="font-semibold text-terminal-primary">
                     {isKrScheme ? "KR" : "GLB"}

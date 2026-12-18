@@ -3,6 +3,7 @@ import { z } from "zod";
 import { unifiedQuoteSchema } from "./schema";
 
 export const REALTIME_CONNECTION_STATUS = {
+  IDLE: "IDLE",
   CONNECTING: "CONNECTING",
   CONNECTED: "CONNECTED",
   RECONNECTING: "RECONNECTING",

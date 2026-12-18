@@ -16,8 +16,19 @@ export type ConnectionStatusBadgeProps = {
 
 const STATUS_META: Record<
   RealtimeConnectionStatus,
-  { label: string; dotClassName: string; badgeClassName: string }
+  {
+    label: string;
+    mobileLabel?: string;
+    dotClassName: string;
+    badgeClassName: string;
+  }
 > = {
+  [REALTIME_CONNECTION_STATUS.IDLE]: {
+    label: "Snapshot",
+    dotClassName: "bg-terminal-secondary",
+    badgeClassName:
+      "border-terminal-border bg-terminal-elevated text-terminal-secondary",
+  },
   [REALTIME_CONNECTION_STATUS.CONNECTED]: {
     label: "Live",
     dotClassName: "bg-emerald-400",
@@ -26,11 +37,13 @@ const STATUS_META: Record<
   },
   [REALTIME_CONNECTION_STATUS.CONNECTING]: {
     label: "Connecting",
+    mobileLabel: "Sync",
     dotClassName: "bg-amber-400 animate-pulse",
     badgeClassName: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   },
   [REALTIME_CONNECTION_STATUS.RECONNECTING]: {
     label: "Reconnecting",
+    mobileLabel: "Retry",
     dotClassName: "bg-amber-400 animate-pulse",
     badgeClassName: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   },
@@ -57,7 +70,7 @@ export function ConnectionStatusBadge({
       role="status"
       aria-live="polite"
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[11px] font-medium tabular-nums",
+        "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-1.5 py-1 text-[11px] font-medium tabular-nums sm:gap-1.5 sm:px-2",
         meta.badgeClassName,
         className,
       )}
@@ -66,7 +79,14 @@ export function ConnectionStatusBadge({
         aria-hidden="true"
         className={cn("h-1.5 w-1.5 rounded-full", meta.dotClassName)}
       />
-      <span>{meta.label}</span>
+      {meta.mobileLabel ? (
+        <>
+          <span className="sm:hidden">{meta.mobileLabel}</span>
+          <span className="hidden sm:inline">{meta.label}</span>
+        </>
+      ) : (
+        <span>{meta.label}</span>
+      )}
       {canReconnect && onReconnect ? (
         <button
           type="button"

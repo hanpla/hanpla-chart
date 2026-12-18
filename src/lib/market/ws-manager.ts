@@ -272,7 +272,7 @@ export class WebSocketManager {
 
     if (!this.hasActiveSubscriptions()) {
       this.closeAllSockets();
-      this.updateConnectionStatus(REALTIME_CONNECTION_STATUS.CONNECTING);
+      this.updateConnectionStatus(REALTIME_CONNECTION_STATUS.IDLE);
       return;
     }
 
@@ -347,7 +347,7 @@ export class WebSocketManager {
       this.lastUpbitSubscriptionPayload = null;
       this.updateConnectionStatus(
         isBrowserOnline()
-          ? REALTIME_CONNECTION_STATUS.CONNECTING
+          ? REALTIME_CONNECTION_STATUS.IDLE
           : REALTIME_CONNECTION_STATUS.OFFLINE,
       );
       return;
@@ -935,7 +935,7 @@ export class WebSocketManager {
 
   private readonly handleOnline = (): void => {
     if (!this.hasActiveSubscriptions()) {
-      this.updateConnectionStatus(REALTIME_CONNECTION_STATUS.CONNECTING);
+      this.updateConnectionStatus(REALTIME_CONNECTION_STATUS.IDLE);
       return;
     }
 

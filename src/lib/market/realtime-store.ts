@@ -137,7 +137,7 @@ export const useRealtimeQuoteStore = create<RealtimeQuoteState>((set) => ({
   quotes: {},
   binanceUsdtPrices: {},
   usdKrwRate: null,
-  connectionStatus: REALTIME_CONNECTION_STATUS.CONNECTING,
+  connectionStatus: REALTIME_CONNECTION_STATUS.IDLE,
   lastTickAt: null,
   orderbooks: {},
   trades: {},
