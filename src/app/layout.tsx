@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { AppFooter } from "@/components/layout/app-footer";
 import { AppHeader } from "@/components/layout/app-header";
+import { MacroTickerBar } from "@/features/macro/components/macro-ticker-bar";
 
 import { Providers } from "./providers";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     >
       <body className="flex min-h-screen flex-col bg-terminal-bg font-sans text-terminal-primary antialiased">
         <Providers>
+          <MacroTickerBar />
           <AppHeader />
           <main className="mx-auto w-full max-w-[1600px] flex-1 px-4 py-4">
             {children}
