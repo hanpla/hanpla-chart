@@ -42,6 +42,7 @@ function LiveConnectionStatusBadge() {
 
 export type AppHeaderProps = {
   onOpenSearch?: () => void;
+  alertSlot?: ReactNode;
   connectionSlot?: ReactNode;
 };
 
@@ -68,7 +69,11 @@ const SEARCH_SHORTCUTS: readonly KeyboardShortcutConfig[] = [
   },
 ];
 
-export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
+export function AppHeader({
+  onOpenSearch,
+  alertSlot,
+  connectionSlot,
+}: AppHeaderProps) {
   const pathname = usePathname();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const colorScheme = useColorSchemeStore((state) => state.colorScheme);
@@ -103,8 +108,8 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-bg/95">
-        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-1.5 px-2.5 sm:gap-4 sm:px-5">
-          <div className="flex min-w-0 items-center gap-1.5 sm:gap-6">
+        <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-1 px-2 sm:gap-4 sm:px-5">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-6">
             <Link
               href="/"
               aria-label="Hanpla Chart 홈"
@@ -143,7 +148,7 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex shrink-0 items-center whitespace-nowrap px-1.5 text-xs font-medium transition-colors duration-150 sm:px-2.5",
+                      "relative inline-flex shrink-0 items-center whitespace-nowrap px-1 text-[11px] font-medium transition-colors duration-150 sm:px-2.5 sm:text-xs",
                       isActive
                         ? "text-terminal-primary after:absolute after:inset-x-1 after:bottom-0 after:h-[2px] after:bg-accent"
                         : "text-terminal-secondary hover:text-terminal-primary",
@@ -209,6 +214,8 @@ export function AppHeader({ onOpenSearch, connectionSlot }: AppHeaderProps) {
                 </p>
               </TooltipContent>
             </Tooltip>
+
+            {alertSlot}
 
             {connectionSlot ?? <LiveConnectionStatusBadge />}
           </div>

@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { useAlertsStore } from "@/lib/alerts/alerts-store";
 import { useColorSchemeStore } from "@/lib/preferences/color-scheme-store";
 import { useWatchlistStore } from "@/lib/preferences/watchlist-store";
 
@@ -27,6 +28,7 @@ export function Providers({ children }: ProvidersProps) {
   useEffect(() => {
     useColorSchemeStore.getState().hydrate();
     useWatchlistStore.getState().hydrate();
+    useAlertsStore.getState().hydrate();
   }, []);
 
   return (

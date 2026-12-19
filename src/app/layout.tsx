@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import { AppFooter } from "@/components/layout/app-footer";
 import { AppHeader } from "@/components/layout/app-header";
+import { AlertEngineHost } from "@/features/alerts/components/alert-engine-host";
+import { AlertHeaderTrigger } from "@/features/alerts/components/alert-header-trigger";
 import { MacroTickerBar } from "@/features/macro/components/macro-ticker-bar";
 
 import { Providers } from "./providers";
@@ -56,11 +58,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body className="flex min-h-screen flex-col bg-terminal-bg font-sans text-terminal-primary antialiased">
         <Providers>
           <MacroTickerBar />
-          <AppHeader />
+          <AppHeader alertSlot={<AlertHeaderTrigger />} />
           <main className="mx-auto w-full max-w-[1600px] flex-1 px-3 py-3 sm:px-5 sm:py-4">
             {children}
           </main>
           <AppFooter />
+          <AlertEngineHost />
         </Providers>
       </body>
     </html>
