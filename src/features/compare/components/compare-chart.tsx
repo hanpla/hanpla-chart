@@ -426,11 +426,11 @@ export function CompareChart({
         ) : null}
       </div>
 
-      <div className="relative h-[380px] w-full bg-terminal-panel sm:h-[448px]">
+      <div className="relative h-[380px] w-full overflow-hidden bg-terminal-panel sm:h-[448px]">
         <div
           ref={containerRef}
           aria-label="이종 자산 정규화 누적 수익률 비교 차트"
-          className="h-full w-full"
+          className="absolute inset-0"
         />
 
         {isLoading && series.length === 0 ? (
