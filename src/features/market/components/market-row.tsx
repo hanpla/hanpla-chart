@@ -1,9 +1,11 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Bell, BellRing, Star } from "lucide-react";
 import Link from "next/link";
 import { memo, useEffect, useRef, useState } from "react";
 
+import { useAlertsStore } from "@/lib/alerts/alerts-store";
+import { ALERT_STATUS } from "@/lib/alerts/schema";
 import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
 import { ASSET_CLASS, CURRENCY, MARKET_SESSION } from "@/lib/market/schema";
 import {
@@ -31,6 +33,11 @@ function MarketRowInner({ symbol }: MarketRowProps) {
   const usdKrwRate = useRealtimeQuoteStore((state) => state.usdKrwRate);
   const isWatchlisted = useWatchlistStore((state) =>
     state.symbols.includes(symbol),
+  );
+  const hasActiveAlert = useAlertsStore((state) =>
+    state.alerts.some(
+      (alert) => alert.symbol === symbol && alert.status === ALERT_STATUS.ACTIVE,
+    ),
   );
 
   const [flashDirection, setFlashDirection] = useState<FlashDirection>(null);
@@ -87,6 +94,17 @@ function MarketRowInner({ symbol }: MarketRowProps) {
 
   const handleToggleWatchlist = () => {
     useWatchlistStore.getState().toggleSymbol(symbol);
+  };
+
+  const handleOpenAlertDialog = () => {
+    useAlertsStore.getState().openCreateDialog({
+      symbol,
+      code: quote.code,
+      name: quote.name,
+      assetClass: quote.assetClass,
+      currency: quote.currency,
+      currentPrice: quote.price,
+    });
   };
 
   const isPositive = quote.changeRate > 0;
@@ -216,6 +234,31 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         <span className="font-mono text-xs text-terminal-secondary tabular-nums">
           {formatTurnover(quote.turnover, quote.currency)}
         </span>
+      </td>
+
+      <td className="px-2 py-2 text-center align-middle">
+        <button
+          type="button"
+          onClick={handleOpenAlertDialog}
+          aria-label={
+            hasActiveAlert
+              ? `${quote.name} 목표가 알림 추가 (활성 알림 설정됨)`
+              : `${quote.name} 목표가 알림 설정`
+          }
+          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded transition-colors duration-150 hover:bg-terminal-elevated focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70"
+        >
+          {hasActiveAlert ? (
+            <BellRing
+              aria-hidden="true"
+              className="h-4 w-4 text-accent transition-colors duration-150"
+            />
+          ) : (
+            <Bell
+              aria-hidden="true"
+              className="h-4 w-4 text-terminal-muted transition-colors duration-150 group-hover:text-terminal-secondary"
+            />
+          )}
+        </button>
       </td>
     </tr>
   );

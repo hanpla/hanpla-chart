@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpDown,
+  Bell,
   Plus,
   SearchX,
   Star,
@@ -54,22 +55,22 @@ const SORTABLE_COLUMNS: readonly SortableColumnConfig[] = [
   {
     key: MARKET_SORT_KEY.PRICE,
     label: "현재가",
-    className: "w-[136px] md:w-[19%]",
+    className: "w-[126px] md:w-[18%]",
   },
   {
     key: MARKET_SORT_KEY.CHANGE_RATE,
     label: "등락률",
-    className: "w-[96px] md:w-[14%]",
+    className: "w-[90px] md:w-[13%]",
   },
   {
     key: MARKET_SORT_KEY.KIMCHI_PREMIUM,
     label: "김프",
-    className: "w-[88px] md:w-[13%]",
+    className: "w-[82px] md:w-[12%]",
   },
   {
     key: MARKET_SORT_KEY.TURNOVER,
     label: "거래대금",
-    className: "hidden md:table-cell md:w-[16%]",
+    className: "hidden md:table-cell md:w-[15%]",
   },
 ] as const;
 
@@ -135,6 +136,9 @@ function MarketTableSkeletonRows() {
           </td>
           <td className="hidden px-3 py-2 text-right align-middle md:table-cell">
             <Skeleton className="ml-auto h-3.5 w-16" />
+          </td>
+          <td className="px-2 py-2 text-center align-middle">
+            <Skeleton className="mx-auto h-4 w-4 rounded" />
           </td>
         </tr>
       ))}
@@ -294,7 +298,7 @@ export function MarketTable({
       aria-labelledby={`market-tab-${activeTab}`}
     >
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[540px] table-fixed border-collapse text-left">
+        <table className="w-full min-w-[580px] table-fixed border-collapse text-left">
           <thead className="border-b border-terminal-border bg-terminal-surface/75 text-[11px] font-medium tracking-tight text-terminal-secondary">
             <tr>
               <th scope="col" className="w-10 px-2.5 py-2.5 text-center">
@@ -340,6 +344,13 @@ export function MarketTable({
                   </th>
                 );
               })}
+              <th scope="col" className="w-11 px-2 py-2.5 text-center">
+                <span className="sr-only">목표가 알림</span>
+                <Bell
+                  aria-hidden="true"
+                  className="mx-auto h-3.5 w-3.5 text-terminal-secondary"
+                />
+              </th>
             </tr>
           </thead>
 
