@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, GitCompareArrows, Star } from "lucide-react";
+import { ArrowLeft, Bell, BellRing, GitCompareArrows, Star } from "lucide-react";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,8 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { useAlertsStore } from "@/lib/alerts/alerts-store";
+import { ALERT_STATUS } from "@/lib/alerts/schema";
 import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
 import {
   ASSET_CLASS,
@@ -94,6 +96,15 @@ export function AssetSummaryHeader({
   const isWatchlisted = useWatchlistStore((state) =>
     state.symbols.includes(symbol),
   );
+  const activeAlertCount = useAlertsStore((state) => {
+    let count = 0;
+    for (const alert of state.alerts) {
+      if (alert.symbol === symbol && alert.status === ALERT_STATUS.ACTIVE) {
+        count += 1;
+      }
+    }
+    return count;
+  });
 
   const quote = liveQuote ?? summary.quote;
   const effectiveUsdKrwRate = liveUsdKrwRate ?? usdKrwRate;
@@ -123,6 +134,17 @@ export function AssetSummaryHeader({
 
   const handleToggleWatchlist = () => {
     useWatchlistStore.getState().toggleSymbol(symbol);
+  };
+
+  const handleOpenAlertDialog = () => {
+    useAlertsStore.getState().openCreateDialog({
+      symbol,
+      code: quote.code,
+      name: quote.name,
+      assetClass: quote.assetClass,
+      currency: quote.currency,
+      currentPrice: quote.price,
+    });
   };
 
   return (
@@ -194,7 +216,7 @@ export function AssetSummaryHeader({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
             variant="outline"
@@ -222,6 +244,41 @@ export function AssetSummaryHeader({
               )}
             />
             <span>{isWatchlisted ? "관심 등록됨" : "관심 추가"}</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={handleOpenAlertDialog}
+            aria-label={
+              activeAlertCount > 0
+                ? `${quote.name} 목표가 알림 설정 (활성 ${activeAlertCount}건)`
+                : `${quote.name} 목표가 알림 설정`
+            }
+            className={cn(
+              "h-8 gap-1.5 rounded",
+              activeAlertCount > 0 &&
+                "border-accent-border bg-accent-subtle text-terminal-primary",
+            )}
+          >
+            {activeAlertCount > 0 ? (
+              <BellRing
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-accent"
+              />
+            ) : (
+              <Bell
+                aria-hidden="true"
+                className="h-3.5 w-3.5 text-terminal-secondary"
+              />
+            )}
+            <span>목표가 알림</span>
+            {activeAlertCount > 0 ? (
+              <span className="rounded-[3px] bg-accent-subtle px-1 py-0.5 font-mono text-[10px] leading-none font-semibold text-accent tabular-nums">
+                {activeAlertCount}
+              </span>
+            ) : null}
           </Button>
 
           <Button asChild variant="default" size="sm" className="h-8 rounded">
