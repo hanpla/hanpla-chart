@@ -15,6 +15,7 @@ import {
 } from "@/lib/alerts/schema";
 import type { PriceAlert } from "@/lib/alerts/schema";
 import { findStockUniverseItem } from "@/lib/market/constants";
+import { resolveStockQuotesRefetchInterval } from "@/lib/market/polling";
 import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
 import { marketQuotesResponseSchema } from "@/lib/market/realtime-types";
 import type { MarketQuotesResponse } from "@/lib/market/realtime-types";
@@ -26,7 +27,6 @@ import { formatPrice } from "@/lib/math/format-price";
 
 const ALERT_STOCK_QUOTES_QUERY_KEY = ["market", "quotes", "all"] as const;
 const STOCK_POLL_STALE_TIME_MS = 25_000;
-const STOCK_POLL_REFETCH_INTERVAL_MS = 30_000;
 
 const summaryApiResponseSchema = z.object({
   summary: assetSummarySchema,
@@ -286,7 +286,8 @@ export const useAlertEngine = (): void => {
     queryFn: fetchAllQuotesForAlerts,
     enabled: hasActiveUniverseStockAlerts,
     staleTime: STOCK_POLL_STALE_TIME_MS,
-    refetchInterval: STOCK_POLL_REFETCH_INTERVAL_MS,
+    refetchInterval: (query) =>
+      resolveStockQuotesRefetchInterval(query.state.data?.quotes),
     refetchIntervalInBackground: true,
   });
 
@@ -296,7 +297,8 @@ export const useAlertEngine = (): void => {
     queryFn: () => fetchCustomStockQuotes(customStockSymbols),
     enabled: customStockSymbols.length > 0,
     staleTime: STOCK_POLL_STALE_TIME_MS,
-    refetchInterval: STOCK_POLL_REFETCH_INTERVAL_MS,
+    refetchInterval: (query) =>
+      resolveStockQuotesRefetchInterval(query.state.data),
     refetchIntervalInBackground: true,
   });
 
