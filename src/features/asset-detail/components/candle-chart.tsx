@@ -789,11 +789,11 @@ export function CandleChart({
         </span>
       </div>
 
-      <div className="relative h-[448px] w-full bg-terminal-panel">
+      <div className="relative h-[448px] w-full overflow-hidden bg-terminal-panel">
         <div
           ref={containerRef}
           aria-label={`${symbol} 캔들스틱 차트`}
-          className="h-full w-full"
+          className="absolute inset-0"
         />
 
         {isLoading && candles.length === 0 ? (
