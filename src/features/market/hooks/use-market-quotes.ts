@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo } from "react";
 
+import { resolveStockQuotesRefetchInterval } from "@/lib/market/polling";
 import { useRealtimeQuoteStore } from "@/lib/market/realtime-store";
 import { marketQuotesResponseSchema } from "@/lib/market/realtime-types";
 import type { MarketQuotesResponse } from "@/lib/market/realtime-types";
@@ -13,7 +14,6 @@ import { marketWsManager } from "@/lib/market/ws-manager";
 export const MARKET_QUOTES_QUERY_KEY = ["market", "quotes", "all"] as const;
 
 const QUOTES_STALE_TIME_MS = 20_000;
-const QUOTES_REFETCH_INTERVAL_MS = 30_000;
 const EMPTY_QUOTES: readonly UnifiedQuote[] = [];
 
 const fetchMarketQuotesClient = async (): Promise<MarketQuotesResponse> => {
@@ -42,7 +42,8 @@ export const useMarketQuotes = () => {
     queryKey: MARKET_QUOTES_QUERY_KEY,
     queryFn: fetchMarketQuotesClient,
     staleTime: QUOTES_STALE_TIME_MS,
-    refetchInterval: QUOTES_REFETCH_INTERVAL_MS,
+    refetchInterval: (query) =>
+      resolveStockQuotesRefetchInterval(query.state.data?.quotes),
     refetchIntervalInBackground: false,
   });
 
