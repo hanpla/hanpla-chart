@@ -332,10 +332,7 @@ export function CandleChart({
       }
       const { width, height } = entry.contentRect;
       if (width > 0 && height > 0) {
-        chart.applyOptions({
-          width: Math.floor(width),
-          height: Math.floor(height),
-        });
+        chart.resize(Math.floor(width), Math.floor(height));
       }
     });
     resizeObserver.observe(container);
