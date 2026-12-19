@@ -40,6 +40,7 @@ yarn-error.log*
 next-env.d.ts
 
 # project docs & agent instructions
-docs/
+docs/*
+!docs/performance-report.md
 prd/
 AGENTS.md
