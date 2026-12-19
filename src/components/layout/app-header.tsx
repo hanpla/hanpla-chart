@@ -109,7 +109,7 @@ export function AppHeader({
     <>
       <header className="sticky top-0 z-40 border-b border-terminal-border bg-terminal-bg/95">
         <div className="mx-auto flex h-12 max-w-[1600px] items-center justify-between gap-1 px-2 sm:gap-4 sm:px-5">
-          <div className="flex min-w-0 items-center gap-1 sm:gap-6">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-3 lg:gap-6">
             <Link
               href="/"
               aria-label="Hanpla Chart 홈"
@@ -135,7 +135,7 @@ export function AppHeader({
               </span>
             </Link>
 
-            <nav aria-label="주 메뉴" className="flex h-12 items-stretch gap-0.5 sm:gap-3">
+            <nav aria-label="주 메뉴" className="flex h-12 items-stretch gap-0.5 sm:gap-2 lg:gap-3">
               {NAV_ITEMS.map((item) => {
                 const isActive =
                   item.href === "/"
@@ -168,15 +168,15 @@ export function AppHeader({
               size="sm"
               onClick={handleOpenSearch}
               aria-label="종목 검색 열기"
-              className="h-8 w-8 shrink-0 justify-center rounded border-terminal-border bg-terminal-surface px-0 text-terminal-secondary transition-colors duration-150 ease-out hover:border-[#2e323d] hover:bg-terminal-panel hover:text-terminal-primary sm:w-56 sm:justify-between sm:px-2.5"
+              className="h-8 w-8 shrink-0 justify-center rounded border-terminal-border bg-terminal-surface px-0 text-terminal-secondary transition-colors duration-150 ease-out hover:border-[#2e323d] hover:bg-terminal-panel hover:text-terminal-primary md:w-40 md:justify-between md:px-2.5 lg:w-56"
             >
               <span className="flex items-center gap-1.5 truncate">
                 <Search className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span className="hidden truncate text-xs sm:inline">
+                <span className="hidden truncate text-xs md:inline">
                   종목 검색...
                 </span>
               </span>
-              <kbd className="hidden rounded-[3px] border border-terminal-border bg-terminal-bg px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary sm:inline-block">
+              <kbd className="hidden rounded-[3px] border border-terminal-border bg-terminal-bg px-1.5 py-0.5 font-mono text-[10px] text-terminal-secondary lg:inline-block">
                 / · ⌘K
               </kbd>
             </Button>
