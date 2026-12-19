@@ -136,6 +136,8 @@ export class WebSocketManager {
   private readonly tickerRefCounts = new Map<string, number>();
   private readonly orderbookRefCounts = new Map<string, number>();
   private readonly tradeRefCounts = new Map<string, number>();
+  private readonly pendingOrderbookPrunes = new Set<string>();
+  private readonly pendingTradePrunes = new Set<string>();
 
   private readonly pendingUpbitTicks = new Map<string, UpbitTickerPatch>();
   private readonly pendingBinancePrices = new Map<string, number>();
@@ -214,6 +216,7 @@ export class WebSocketManager {
       return () => undefined;
     }
 
+    this.pendingOrderbookPrunes.delete(normalizedCode);
     this.incrementRefCount(this.orderbookRefCounts, normalizedCode);
     this.scheduleSync();
 
@@ -224,6 +227,9 @@ export class WebSocketManager {
       }
       isUnsubscribed = true;
       this.decrementRefCount(this.orderbookRefCounts, normalizedCode);
+      if (!this.orderbookRefCounts.has(normalizedCode)) {
+        this.pendingOrderbookPrunes.add(normalizedCode);
+      }
       this.scheduleSync();
     };
   }
@@ -238,6 +244,7 @@ export class WebSocketManager {
       return () => undefined;
     }
 
+    this.pendingTradePrunes.delete(normalizedCode);
     this.incrementRefCount(this.tradeRefCounts, normalizedCode);
     this.scheduleSync();
 
@@ -248,6 +255,9 @@ export class WebSocketManager {
       }
       isUnsubscribed = true;
       this.decrementRefCount(this.tradeRefCounts, normalizedCode);
+      if (!this.tradeRefCounts.has(normalizedCode)) {
+        this.pendingTradePrunes.add(normalizedCode);
+      }
       this.scheduleSync();
     };
   }
@@ -330,18 +340,50 @@ export class WebSocketManager {
     }, SUBSCRIPTION_DEBOUNCE_MS);
   }
 
+  private pruneUnsubscribedStreams(): void {
+    if (
+      this.pendingOrderbookPrunes.size === 0 &&
+      this.pendingTradePrunes.size === 0
+    ) {
+      return;
+    }
+
+    const store = useRealtimeQuoteStore.getState();
+
+    for (const code of this.pendingOrderbookPrunes) {
+      if (!this.orderbookRefCounts.has(code)) {
+        const symbol = toCanonicalSymbol(ASSET_CLASS.CRYPTO, code);
+        this.pendingOrderbooks.delete(symbol);
+        store.clearOrderbook(symbol);
+      }
+    }
+    this.pendingOrderbookPrunes.clear();
+
+    for (const code of this.pendingTradePrunes) {
+      if (!this.tradeRefCounts.has(code)) {
+        const symbol = toCanonicalSymbol(ASSET_CLASS.CRYPTO, code);
+        this.pendingTrades.delete(symbol);
+        store.clearTrades(symbol);
+      }
+    }
+    this.pendingTradePrunes.clear();
+  }
+
   private syncConnections(): void {
     if (typeof window === "undefined") {
       return;
     }
 
     this.ensureBrowserListeners();
+    this.pruneUnsubscribedStreams();
 
     if (!this.hasActiveSubscriptions()) {
       this.upbitAttempt = 0;
       this.binanceAttempt = 0;
       this.clearReconnectTimers();
       this.stopTimers();
+      this.pendingOrderbooks.clear();
+      this.pendingTrades.clear();
       this.flushPendingUpdates();
       this.closeAllSockets();
       this.lastUpbitSubscriptionPayload = null;
@@ -533,6 +575,9 @@ export class WebSocketManager {
 
     switch (msg.type) {
       case "ticker": {
+        if (!this.tickerRefCounts.has(code)) {
+          break;
+        }
         const change =
           calculateChange(msg.trade_price, msg.prev_closing_price) ??
           msg.signed_change_price;
@@ -559,6 +604,9 @@ export class WebSocketManager {
       }
 
       case "orderbook": {
+        if (!this.orderbookRefCounts.has(code)) {
+          break;
+        }
         const symbol = toCanonicalSymbol(ASSET_CLASS.CRYPTO, code);
         this.pendingOrderbooks.set(symbol, {
           symbol,
@@ -576,6 +624,9 @@ export class WebSocketManager {
       }
 
       case "trade": {
+        if (!this.tradeRefCounts.has(code)) {
+          break;
+        }
         const symbol = toCanonicalSymbol(ASSET_CLASS.CRYPTO, code);
         const tradeItem: RealtimeTradeItem = {
           id: String(msg.sequential_id),

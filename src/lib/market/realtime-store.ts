@@ -46,6 +46,8 @@ export type RealtimeQuoteState = {
   setUsdKrwRate: (rate: number | null) => void;
   applyBatchUpdates: (batch: RealtimeBatchUpdate) => void;
   setConnectionStatus: (status: RealtimeConnectionStatus) => void;
+  clearOrderbook: (symbol: string) => void;
+  clearTrades: (symbol: string) => void;
 };
 
 const isPositiveFinite = (value: number | null | undefined): value is number =>
@@ -493,5 +495,27 @@ export const useRealtimeQuoteStore = create<RealtimeQuoteState>((set) => ({
     set((state) =>
       state.connectionStatus === status ? state : { connectionStatus: status },
     );
+  },
+
+  clearOrderbook: (symbol) => {
+    set((state) => {
+      if (!Object.prototype.hasOwnProperty.call(state.orderbooks, symbol)) {
+        return state;
+      }
+      const nextOrderbooks = { ...state.orderbooks };
+      delete nextOrderbooks[symbol];
+      return { orderbooks: nextOrderbooks };
+    });
+  },
+
+  clearTrades: (symbol) => {
+    set((state) => {
+      if (!Object.prototype.hasOwnProperty.call(state.trades, symbol)) {
+        return state;
+      }
+      const nextTrades = { ...state.trades };
+      delete nextTrades[symbol];
+      return { trades: nextTrades };
+    });
   },
 }));
