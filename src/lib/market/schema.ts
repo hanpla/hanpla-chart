@@ -78,6 +78,7 @@ export const unifiedQuoteSchema = z.object({
   changeRate: z.number(),
   volume: z.number(),
   turnover: z.number(),
+  marketCap: z.number().optional(),
   high: z.number(),
   low: z.number(),
   marketSession: marketSessionSchema,

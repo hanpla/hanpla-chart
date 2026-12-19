@@ -131,6 +131,12 @@ const toUnifiedStockQuote = (
     changeRate,
     volume,
     turnover,
+    marketCap:
+      typeof quote.marketCap === "number" &&
+      Number.isFinite(quote.marketCap) &&
+      quote.marketCap > 0
+        ? quote.marketCap
+        : undefined,
     high: quote.regularMarketDayHigh ?? quote.dayHigh ?? price,
     low: quote.regularMarketDayLow ?? quote.dayLow ?? price,
     marketSession: mapMarketStateToSession(quote.marketState),
