@@ -6,6 +6,7 @@ import { StaleBanner } from "@/components/common/stale-banner";
 
 import { useMarketFilters } from "../hooks/use-market-filters";
 import { useMarketQuotes } from "../hooks/use-market-quotes";
+import { MarketHeatmap } from "./market-heatmap";
 import { MarketTable } from "./market-table";
 import { MarketToolbar } from "./market-toolbar";
 
@@ -57,6 +58,13 @@ export function MarketDashboard() {
           isRetrying={isFetching}
         />
       ) : null}
+
+      <MarketHeatmap
+        snapshotQuotes={snapshotQuotes}
+        isLoading={isLoading}
+        isError={isError}
+        onRetry={handleRefresh}
+      />
 
       <div className="overflow-hidden rounded-sm border border-terminal-border bg-terminal-panel">
         <MarketToolbar
