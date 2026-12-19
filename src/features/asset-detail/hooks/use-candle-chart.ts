@@ -21,6 +21,7 @@ import { assetCandlesResponseSchema } from "../schema";
 import type { AssetCandlesResponse } from "../schema";
 
 const CANDLE_LIMIT = 200;
+const BACKFILL_ERROR_COOLDOWN_MS = 10_000;
 
 const mergeAndSortCandles = (
   older: readonly CandlePoint[],
@@ -90,6 +91,7 @@ export const useCandleChart = (
   );
   const [loadingMoreKey, setLoadingMoreKey] = useState<string | null>(null);
   const inFlightKeysRef = useRef<Set<string>>(new Set());
+  const errorCooldownUntilRef = useRef<Map<string, number>>(new Map());
 
   const effectiveInterval = availableIntervals.includes(selectedInterval)
     ? selectedInterval
@@ -134,6 +136,7 @@ export const useCandleChart = (
       assetClass === null ||
       isExhausted ||
       inFlightKeysRef.current.has(seriesKey) ||
+      (errorCooldownUntilRef.current.get(seriesKey) ?? 0) > Date.now() ||
       candles.length === 0
     ) {
       return;
@@ -170,6 +173,7 @@ export const useCandleChart = (
         return;
       }
 
+      errorCooldownUntilRef.current.delete(requestKey);
       setOlderCandlesByKey((prev) => ({
         ...prev,
         [requestKey]: mergeAndSortCandles(
@@ -182,10 +186,10 @@ export const useCandleChart = (
         `[use-candle-chart] Backfill failed for ${requestKey}:`,
         error,
       );
-      setExhaustedKeys((prev) => ({
-        ...prev,
-        [requestKey]: true,
-      }));
+      errorCooldownUntilRef.current.set(
+        requestKey,
+        Date.now() + BACKFILL_ERROR_COOLDOWN_MS,
+      );
     } finally {
       inFlightKeysRef.current.delete(requestKey);
       setLoadingMoreKey((current) =>
