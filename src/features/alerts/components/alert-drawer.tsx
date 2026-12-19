@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 
 import { EmptyState } from "@/components/common/empty-state";
 import { Badge } from "@/components/ui/badge";
@@ -335,6 +335,7 @@ export function AlertDrawer() {
   const removeAlert = useAlertsStore((state) => state.removeAlert);
   const clearTriggered = useAlertsStore((state) => state.clearTriggered);
 
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const [filterTab, setFilterTab] = useState<AlertFilterTab>("all");
   const [isRequestingPermission, setIsRequestingPermission] = useState(false);
 
@@ -408,6 +409,10 @@ export function AlertDrawer() {
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/70" />
         <Dialog.Content
           aria-describedby="alert-drawer-disclaimer"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            closeButtonRef.current?.focus();
+          }}
           className="fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col border-l border-terminal-border bg-terminal-panel shadow-2xl shadow-black/75 focus:outline-none"
         >
           <header className="flex items-center justify-between gap-2 border-b border-terminal-border bg-terminal-surface px-4 py-3">
@@ -453,6 +458,7 @@ export function AlertDrawer() {
 
               <Dialog.Close asChild>
                 <Button
+                  ref={closeButtonRef}
                   type="button"
                   variant="ghost"
                   size="icon"
