@@ -5,6 +5,8 @@ export const STORAGE_KEYS = {
   COLOR_SCHEME: "hanpla_chart:v1:color_scheme",
   RECENT_SEARCHES: "hanpla_chart:v1:recent_searches",
   MARKET_TAB: "hanpla_chart:v1:market_tab",
+  PRICE_ALERTS: "hanpla_chart:v1:price_alerts",
+  ALERT_SOUND_MUTED: "hanpla_chart:v1:alert_sound_muted",
 } as const;
 
 export const COLOR_SCHEME = {
