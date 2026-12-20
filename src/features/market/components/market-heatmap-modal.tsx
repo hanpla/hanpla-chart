@@ -23,7 +23,7 @@ export function MarketHeatmapModal({
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80" />
-        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex h-[min(86vh,820px)] w-[min(96vw,1440px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-md border border-[#2c303a] bg-terminal-panel shadow-2xl shadow-black/80 focus:outline-none">
+        <Dialog.Content className="fixed top-1/2 left-1/2 z-50 flex h-[min(86dvh,820px)] w-[min(96vw,1440px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-md border border-[#2c303a] bg-terminal-panel shadow-2xl shadow-black/80 focus:outline-none">
           <Dialog.Description className="sr-only">
             자산군별 실시간 시세 등락률과 비중을 트리맵 히트맵으로 확대 조회합니다.
             타일을 클릭하면 해당 종목의 상세 차트 페이지로 이동합니다.
