@@ -297,11 +297,11 @@ export function MarketTable({
       role="tabpanel"
       aria-labelledby={`market-tab-${activeTab}`}
     >
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[580px] table-fixed border-collapse text-left">
           <thead className="border-b border-terminal-border bg-terminal-surface/75 text-[11px] font-medium tracking-tight text-terminal-secondary">
             <tr>
-              <th scope="col" className="w-10 px-2.5 py-2.5 text-center">
+              <th scope="col" className="relative w-10 px-2.5 py-2.5 text-center">
                 <span className="sr-only">관심종목</span>
                 <Star
                   aria-hidden="true"
@@ -344,7 +344,7 @@ export function MarketTable({
                   </th>
                 );
               })}
-              <th scope="col" className="w-11 px-2 py-2.5 text-center">
+              <th scope="col" className="relative w-11 px-2 py-2.5 text-center">
                 <span className="sr-only">목표가 알림</span>
                 <Bell
                   aria-hidden="true"

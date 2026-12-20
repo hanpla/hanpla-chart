@@ -68,6 +68,7 @@ html[data-color-scheme="global"] {
 
   html,
   body {
+    overflow-x: clip;
     background-color: var(--terminal-bg);
     color: var(--terminal-text-primary);
     -webkit-font-smoothing: antialiased;
