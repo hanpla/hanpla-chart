@@ -421,11 +421,11 @@ export function MarketHeatmap({
     <div className="overflow-hidden rounded-sm border border-terminal-border bg-terminal-panel">
       <div
         className={cn(
-          "flex flex-wrap items-center justify-between gap-2 bg-terminal-surface px-3 py-2 sm:px-4",
+          "flex flex-col gap-2 bg-terminal-surface px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-4",
           isExpanded && "border-b border-terminal-border",
         )}
       >
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center justify-between gap-2 sm:justify-start">
           <div className="flex items-center gap-1.5">
             <LayoutGrid
               aria-hidden="true"
@@ -462,14 +462,14 @@ export function MarketHeatmap({
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="grid w-full grid-cols-2 gap-1.5 sm:flex sm:w-auto sm:items-center">
           <Button
             type="button"
             variant="outline"
             size="sm"
             onClick={handleOpenModal}
             aria-label="마켓 히트맵 확대 보기"
-            className="h-7 border-terminal-border bg-terminal-bg px-2 text-[11px] text-terminal-secondary hover:bg-terminal-elevated hover:text-terminal-primary"
+            className="h-7 w-full justify-center border-terminal-border bg-terminal-bg px-2 text-[11px] text-terminal-secondary hover:bg-terminal-elevated hover:text-terminal-primary sm:w-auto"
           >
             <Maximize2 className="h-3 w-3" aria-hidden="true" />
             <span>확대 보기</span>
@@ -482,7 +482,7 @@ export function MarketHeatmap({
             onClick={handleToggleExpanded}
             aria-expanded={isExpanded}
             aria-controls={panelId}
-            className="h-7 border-terminal-border bg-terminal-bg px-2 text-[11px] text-terminal-secondary hover:bg-terminal-elevated hover:text-terminal-primary"
+            className="h-7 w-full justify-center border-terminal-border bg-terminal-bg px-2 text-[11px] text-terminal-secondary hover:bg-terminal-elevated hover:text-terminal-primary sm:w-auto"
           >
             <span>{isExpanded ? "접기" : "펼치기"}</span>
             <ChevronDown
