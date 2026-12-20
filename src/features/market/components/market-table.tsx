@@ -55,22 +55,22 @@ const SORTABLE_COLUMNS: readonly SortableColumnConfig[] = [
   {
     key: MARKET_SORT_KEY.PRICE,
     label: "현재가",
-    className: "w-[126px] md:w-[18%]",
+    className: "w-[100px] px-1.5 sm:w-[126px] sm:px-3 md:w-[18%]",
   },
   {
     key: MARKET_SORT_KEY.CHANGE_RATE,
     label: "등락률",
-    className: "w-[90px] md:w-[13%]",
+    className: "w-[82px] pl-1 pr-2.5 sm:w-[90px] sm:px-3 md:w-[13%]",
   },
   {
     key: MARKET_SORT_KEY.KIMCHI_PREMIUM,
     label: "김프",
-    className: "w-[82px] md:w-[12%]",
+    className: "hidden px-3 sm:table-cell sm:w-[82px] md:w-[12%]",
   },
   {
     key: MARKET_SORT_KEY.TURNOVER,
     label: "거래대금",
-    className: "hidden md:table-cell md:w-[15%]",
+    className: "hidden px-3 md:table-cell md:w-[15%]",
   },
 ] as const;
 
@@ -116,28 +116,28 @@ function MarketTableSkeletonRows() {
           key={index}
           className="h-[52px] border-b border-terminal-border-subtle last:border-b-0"
         >
-          <td className="px-2.5 py-2 text-center align-middle">
+          <td className="pl-2 pr-1 py-2 text-center align-middle sm:px-2.5">
             <Skeleton className="mx-auto h-4 w-4 rounded" />
           </td>
-          <td className="px-3 py-2 align-middle">
+          <td className="px-1.5 py-2 align-middle sm:px-3">
             <div className="space-y-1.5">
-              <Skeleton className="h-3.5 w-28" />
-              <Skeleton className="h-3 w-16" />
+              <Skeleton className="h-3.5 w-20 sm:w-28" />
+              <Skeleton className="h-3 w-14 sm:w-16" />
             </div>
           </td>
-          <td className="px-3 py-2 text-right align-middle">
-            <Skeleton className="ml-auto h-3.5 w-20" />
+          <td className="px-1.5 py-2 text-right align-middle sm:px-3">
+            <Skeleton className="ml-auto h-3.5 w-16 sm:w-20" />
           </td>
-          <td className="px-3 py-2 text-right align-middle">
-            <Skeleton className="ml-auto h-3.5 w-14" />
+          <td className="pl-1 pr-2.5 py-2 text-right align-middle sm:px-3">
+            <Skeleton className="ml-auto h-3.5 w-12 sm:w-14" />
           </td>
-          <td className="px-3 py-2 text-right align-middle">
+          <td className="hidden px-3 py-2 text-right align-middle sm:table-cell">
             <Skeleton className="ml-auto h-3.5 w-12" />
           </td>
           <td className="hidden px-3 py-2 text-right align-middle md:table-cell">
             <Skeleton className="ml-auto h-3.5 w-16" />
           </td>
-          <td className="px-2 py-2 text-center align-middle">
+          <td className="hidden px-2 py-2 text-center align-middle sm:table-cell">
             <Skeleton className="mx-auto h-4 w-4 rounded" />
           </td>
         </tr>
@@ -298,17 +298,20 @@ export function MarketTable({
       aria-labelledby={`market-tab-${activeTab}`}
     >
       <div className="relative overflow-x-auto">
-        <table className="w-full min-w-[580px] table-fixed border-collapse text-left">
+        <table className="w-full table-fixed border-collapse text-left">
           <thead className="border-b border-terminal-border bg-terminal-surface/75 text-[11px] font-medium tracking-tight text-terminal-secondary">
             <tr>
-              <th scope="col" className="relative w-10 px-2.5 py-2.5 text-center">
+              <th
+                scope="col"
+                className="relative w-8 pl-2 pr-1 py-2.5 text-center sm:w-10 sm:px-2.5"
+              >
                 <span className="sr-only">관심종목</span>
                 <Star
                   aria-hidden="true"
                   className="mx-auto h-3.5 w-3.5 text-terminal-secondary"
                 />
               </th>
-              <th scope="col" className="w-auto px-3 py-2.5">
+              <th scope="col" className="w-auto px-1.5 py-2.5 sm:px-3">
                 종목명
               </th>
               {SORTABLE_COLUMNS.map((column) => {
@@ -323,7 +326,7 @@ export function MarketTable({
                       sortDirection,
                     )}
                     className={cn(
-                      "px-3 py-2.5 text-right whitespace-nowrap",
+                      "py-2.5 text-right whitespace-nowrap",
                       column.className,
                     )}
                   >
@@ -344,7 +347,10 @@ export function MarketTable({
                   </th>
                 );
               })}
-              <th scope="col" className="relative w-11 px-2 py-2.5 text-center">
+              <th
+                scope="col"
+                className="relative hidden w-11 px-2 py-2.5 text-center sm:table-cell"
+              >
                 <span className="sr-only">목표가 알림</span>
                 <Bell
                   aria-hidden="true"

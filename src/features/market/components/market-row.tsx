@@ -118,7 +118,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
 
   return (
     <tr className="group h-[52px] border-b border-terminal-border-subtle transition-colors duration-150 last:border-b-0 hover:bg-terminal-elevated/55">
-      <td className="px-2.5 py-2 text-center align-middle">
+      <td className="pl-2 pr-1 py-2 text-center align-middle sm:px-2.5">
         <button
           type="button"
           onClick={handleToggleWatchlist}
@@ -142,7 +142,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         </button>
       </td>
 
-      <td className="px-3 py-2 align-middle">
+      <td className="px-1.5 py-2 align-middle sm:px-3">
         <Link
           href={`/asset/${quote.symbol}`}
           className="flex min-w-0 flex-col gap-0.5 rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-accent/70"
@@ -191,12 +191,12 @@ function MarketRowInner({ symbol }: MarketRowProps) {
 
       <td
         className={cn(
-          "px-3 py-2 text-right align-middle whitespace-nowrap transition-colors duration-300",
+          "px-1.5 py-2 text-right align-middle whitespace-nowrap transition-colors duration-300 sm:px-3",
           flashDirection === "up" && "bg-up-subtle",
           flashDirection === "down" && "bg-down-subtle",
         )}
       >
-        <div className="font-mono text-[13px] leading-snug font-semibold tracking-tight text-terminal-primary tabular-nums">
+        <div className="font-mono text-xs leading-snug font-semibold tracking-tight text-terminal-primary tabular-nums sm:text-[13px]">
           {formatPrice(quote.price, quote.currency, quote.assetClass)}
         </div>
         {shouldShowKrwSubtext && usdKrwRate !== null ? (
@@ -206,10 +206,10 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         ) : null}
       </td>
 
-      <td className="px-3 py-2 text-right align-middle whitespace-nowrap">
+      <td className="pl-1 pr-2.5 py-2 text-right align-middle whitespace-nowrap sm:px-3">
         <span
           className={cn(
-            "inline-flex items-center justify-end gap-1 font-mono text-[13px] font-medium tabular-nums",
+            "inline-flex items-center justify-end gap-0.5 font-mono text-xs font-medium tabular-nums sm:gap-1 sm:text-[13px]",
             isPositive
               ? "text-up"
               : isNegative
@@ -226,7 +226,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         </span>
       </td>
 
-      <td className="px-3 py-2 text-right align-middle whitespace-nowrap">
+      <td className="hidden px-3 py-2 text-right align-middle whitespace-nowrap sm:table-cell">
         <KimchiPremiumCell quote={quote} usdKrwRate={usdKrwRate} />
       </td>
 
@@ -236,7 +236,7 @@ function MarketRowInner({ symbol }: MarketRowProps) {
         </span>
       </td>
 
-      <td className="px-2 py-2 text-center align-middle">
+      <td className="hidden px-2 py-2 text-center align-middle sm:table-cell">
         <button
           type="button"
           onClick={handleOpenAlertDialog}
